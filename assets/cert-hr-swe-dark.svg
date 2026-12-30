@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="96" viewBox="0 0 412 96" role="img" aria-label="Software Engineer Certification - HACKERRANK · NOVEMBER 2026">
+  <title>Software Engineer Certification - HACKERRANK · NOVEMBER 2026</title>
+  <defs></defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect x="0.5" y="0.5" width="411" height="95" rx="12" fill="#16181d" stroke="#262931" />
+      <rect x="16" y="24" width="44" height="48" rx="10" fill="rgba(52,211,153,0.14)" />
+      <text class="mono" x="38" y="53" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="800">HR</text>
+      <text class="mono" x="72" y="28" fill="#727785" font-size="9.5" font-weight="700" letter-spacing="0.05em">HACKERRANK · NOVEMBER 2026</text>
+      <text class="sans" x="72" y="51" fill="#ecedef" font-size="13.5" font-weight="700">Software Engineer Certification</text>
+      <text class="mono" x="72" y="74" fill="#6276ff" font-size="10.2" font-weight="600">Verify on HackerRank ↗</text>
+    
+</svg>

@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="212" viewBox="0 0 840 212" role="img" aria-label="Nick Jamesly Figuracion - Full-Stack Developer and Data Analyst">
+  <title>Nick Jamesly Figuracion - Full-Stack Developer and Data Analyst</title>
+  <defs>
+      <linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+        <stop offset="56%" stop-color="#ffffff" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes dotWave {
+        0%, 100% { opacity: 0.20; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.06); }
+      }
+      @keyframes livePulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes subtleScan {
+        0% { transform: translateX(-80px); opacity: 0; }
+        25% { opacity: 0.16; }
+        75% { opacity: 0.16; }
+        100% { transform: translateX(880px); opacity: 0; }
+      }
+      .hd {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: dotWave 3.2s ease-in-out infinite;
+      }
+      .live-dot { animation: livePulse 2s ease-in-out infinite; }
+      .hero-sheen { animation: subtleScan 7.5s ease-in-out infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect x="0.5" y="0.5" width="839" height="211" rx="16" fill="#ffffff" stroke="#dcdee3" />
+      <g clip-path="none">
+        <circle class="hd" cx="548" cy="29" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.00s" />
+        <circle class="hd" cx="565" cy="29" r="1.17" fill="#111216" style="opacity:0.15;animation-delay:0.11s" />
+        <circle class="hd" cx="582" cy="29" r="1.27" fill="#111216" style="opacity:0.16;animation-delay:0.22s" />
+        <circle class="hd" cx="599" cy="29" r="1.39" fill="#111216" style="opacity:0.17;animation-delay:0.33s" />
+        <circle class="hd" cx="616" cy="29" r="1.52" fill="#111216" style="opacity:0.19;animation-delay:0.44s" />
+        <circle class="hd" cx="633" cy="29" r="1.67" fill="#111216" style="opacity:0.21;animation-delay:0.55s" />
+        <circle class="hd" cx="650" cy="29" r="1.83" fill="#111216" style="opacity:0.23;animation-delay:0.66s" />
+        <circle class="hd" cx="667" cy="29" r="2" fill="#111216" style="opacity:0.25;animation-delay:0.77s" />
+        <circle class="hd" cx="684" cy="29" r="2.18" fill="#111216" style="opacity:0.27;animation-delay:0.88s" />
+        <circle class="hd" cx="701" cy="29" r="2.36" fill="#111216" style="opacity:0.29;animation-delay:0.99s" />
+        <circle class="hd" cx="718" cy="29" r="2.56" fill="#111216" style="opacity:0.31;animation-delay:1.10s" />
+        <circle class="hd" cx="735" cy="29" r="2.76" fill="#111216" style="opacity:0.34;animation-delay:1.21s" />
+        <circle class="hd" cx="752" cy="29" r="2.96" fill="#2747ff" style="opacity:0.36;animation-delay:1.32s" />
+        <circle class="hd" cx="769" cy="29" r="3.18" fill="#111216" style="opacity:0.39;animation-delay:1.43s" />
+        <circle class="hd" cx="786" cy="29" r="3.4" fill="#111216" style="opacity:0.42;animation-delay:1.54s" />
+        <circle class="hd" cx="803" cy="29" r="3.62" fill="#111216" style="opacity:0.44;animation-delay:1.65s" />
+        <circle class="hd" cx="548" cy="46" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.08s" />
+        <circle class="hd" cx="565" cy="46" r="1.17" fill="#111216" style="opacity:0.15;animation-delay:0.19s" />
+        <circle class="hd" cx="582" cy="46" r="1.28" fill="#111216" style="opacity:0.16;animation-delay:0.30s" />
+        <circle class="hd" cx="599" cy="46" r="1.41" fill="#111216" style="opacity:0.18;animation-delay:0.41s" />
+        <circle class="hd" cx="616" cy="46" r="1.56" fill="#111216" style="opacity:0.20;animation-delay:0.52s" />
+        <circle class="hd" cx="633" cy="46" r="1.72" fill="#111216" style="opacity:0.21;animation-delay:0.63s" />
+        <circle class="hd" cx="650" cy="46" r="1.89" fill="#111216" style="opacity:0.24;animation-delay:0.74s" />
+        <circle class="hd" cx="667" cy="46" r="2.08" fill="#111216" style="opacity:0.26;animation-delay:0.85s" />
+        <circle class="hd" cx="684" cy="46" r="2.27" fill="#111216" style="opacity:0.28;animation-delay:0.96s" />
+        <circle class="hd" cx="701" cy="46" r="2.47" fill="#111216" style="opacity:0.30;animation-delay:1.07s" />
+        <circle class="hd" cx="718" cy="46" r="2.68" fill="#111216" style="opacity:0.33;animation-delay:1.18s" />
+        <circle class="hd" cx="735" cy="46" r="2.9" fill="#2747ff" style="opacity:0.36;animation-delay:1.29s" />
+        <circle class="hd" cx="752" cy="46" r="3.13" fill="#111216" style="opacity:0.38;animation-delay:1.40s" />
+        <circle class="hd" cx="769" cy="46" r="3.36" fill="#111216" style="opacity:0.41;animation-delay:1.51s" />
+        <circle class="hd" cx="786" cy="46" r="3.59" fill="#111216" style="opacity:0.44;animation-delay:1.62s" />
+        <circle class="hd" cx="803" cy="46" r="3.84" fill="#2747ff" style="opacity:0.47;animation-delay:1.73s" />
+        <circle class="hd" cx="548" cy="63" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.16s" />
+        <circle class="hd" cx="565" cy="63" r="1.18" fill="#111216" style="opacity:0.15;animation-delay:0.27s" />
+        <circle class="hd" cx="582" cy="63" r="1.29" fill="#111216" style="opacity:0.16;animation-delay:0.38s" />
+        <circle class="hd" cx="599" cy="63" r="1.44" fill="#111216" style="opacity:0.18;animation-delay:0.49s" />
+        <circle class="hd" cx="616" cy="63" r="1.6" fill="#111216" style="opacity:0.20;animation-delay:0.60s" />
+        <circle class="hd" cx="633" cy="63" r="1.77" fill="#111216" style="opacity:0.22;animation-delay:0.71s" />
+        <circle class="hd" cx="650" cy="63" r="1.96" fill="#111216" style="opacity:0.24;animation-delay:0.82s" />
+        <circle class="hd" cx="667" cy="63" r="2.16" fill="#111216" style="opacity:0.27;animation-delay:0.93s" />
+        <circle class="hd" cx="684" cy="63" r="2.36" fill="#111216" style="opacity:0.29;animation-delay:1.04s" />
+        <circle class="hd" cx="701" cy="63" r="2.58" fill="#111216" style="opacity:0.32;animation-delay:1.15s" />
+        <circle class="hd" cx="718" cy="63" r="2.81" fill="#111216" style="opacity:0.35;animation-delay:1.26s" />
+        <circle class="hd" cx="735" cy="63" r="3.04" fill="#111216" style="opacity:0.37;animation-delay:1.37s" />
+        <circle class="hd" cx="752" cy="63" r="3.29" fill="#111216" style="opacity:0.40;animation-delay:1.48s" />
+        <circle class="hd" cx="769" cy="63" r="3.54" fill="#111216" style="opacity:0.43;animation-delay:1.59s" />
+        <circle class="hd" cx="786" cy="63" r="3.79" fill="#2747ff" style="opacity:0.46;animation-delay:1.70s" />
+        <circle class="hd" cx="803" cy="63" r="4.06" fill="#111216" style="opacity:0.49;animation-delay:1.81s" />
+        <circle class="hd" cx="548" cy="80" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.24s" />
+        <circle class="hd" cx="565" cy="80" r="1.18" fill="#111216" style="opacity:0.15;animation-delay:0.35s" />
+        <circle class="hd" cx="582" cy="80" r="1.31" fill="#111216" style="opacity:0.17;animation-delay:0.46s" />
+        <circle class="hd" cx="599" cy="80" r="1.46" fill="#111216" style="opacity:0.18;animation-delay:0.57s" />
+        <circle class="hd" cx="616" cy="80" r="1.63" fill="#111216" style="opacity:0.20;animation-delay:0.68s" />
+        <circle class="hd" cx="633" cy="80" r="1.82" fill="#111216" style="opacity:0.23;animation-delay:0.79s" />
+        <circle class="hd" cx="650" cy="80" r="2.02" fill="#111216" style="opacity:0.25;animation-delay:0.90s" />
+        <circle class="hd" cx="667" cy="80" r="2.23" fill="#111216" style="opacity:0.28;animation-delay:1.01s" />
+        <circle class="hd" cx="684" cy="80" r="2.46" fill="#111216" style="opacity:0.30;animation-delay:1.12s" />
+        <circle class="hd" cx="701" cy="80" r="2.69" fill="#111216" style="opacity:0.33;animation-delay:1.23s" />
+        <circle class="hd" cx="718" cy="80" r="2.94" fill="#111216" style="opacity:0.36;animation-delay:1.34s" />
+        <circle class="hd" cx="735" cy="80" r="3.19" fill="#111216" style="opacity:0.39;animation-delay:1.45s" />
+        <circle class="hd" cx="752" cy="80" r="3.45" fill="#111216" style="opacity:0.42;animation-delay:1.56s" />
+        <circle class="hd" cx="769" cy="80" r="3.72" fill="#2747ff" style="opacity:0.45;animation-delay:1.67s" />
+        <circle class="hd" cx="786" cy="80" r="3.99" fill="#2747ff" style="opacity:0.49;animation-delay:1.78s" />
+        <circle class="hd" cx="803" cy="80" r="4.27" fill="#111216" style="opacity:0.52;animation-delay:1.89s" />
+        <circle class="hd" cx="548" cy="97" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.32s" />
+        <circle class="hd" cx="565" cy="97" r="1.19" fill="#111216" style="opacity:0.15;animation-delay:0.43s" />
+        <circle class="hd" cx="582" cy="97" r="1.32" fill="#111216" style="opacity:0.17;animation-delay:0.54s" />
+        <circle class="hd" cx="599" cy="97" r="1.49" fill="#111216" style="opacity:0.19;animation-delay:0.65s" />
+        <circle class="hd" cx="616" cy="97" r="1.67" fill="#111216" style="opacity:0.21;animation-delay:0.76s" />
+        <circle class="hd" cx="633" cy="97" r="1.87" fill="#111216" style="opacity:0.23;animation-delay:0.87s" />
+        <circle class="hd" cx="650" cy="97" r="2.08" fill="#111216" style="opacity:0.26;animation-delay:0.98s" />
+        <circle class="hd" cx="667" cy="97" r="2.31" fill="#111216" style="opacity:0.29;animation-delay:1.09s" />
+        <circle class="hd" cx="684" cy="97" r="2.55" fill="#111216" style="opacity:0.31;animation-delay:1.20s" />
+        <circle class="hd" cx="701" cy="97" r="2.8" fill="#111216" style="opacity:0.34;animation-delay:1.31s" />
+        <circle class="hd" cx="718" cy="97" r="3.06" fill="#111216" style="opacity:0.38;animation-delay:1.42s" />
+        <circle class="hd" cx="735" cy="97" r="3.33" fill="#111216" style="opacity:0.41;animation-delay:1.53s" />
+        <circle class="hd" cx="752" cy="97" r="3.61" fill="#2747ff" style="opacity:0.44;animation-delay:1.64s" />
+        <circle class="hd" cx="769" cy="97" r="3.9" fill="#111216" style="opacity:0.48;animation-delay:1.75s" />
+        <circle class="hd" cx="786" cy="97" r="4.19" fill="#2747ff" style="opacity:0.51;animation-delay:1.86s" />
+        <circle class="hd" cx="803" cy="97" r="4.49" fill="#111216" style="opacity:0.55;animation-delay:1.97s" />
+        <circle class="hd" cx="548" cy="114" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.40s" />
+        <circle class="hd" cx="565" cy="114" r="1.19" fill="#111216" style="opacity:0.15;animation-delay:0.51s" />
+        <circle class="hd" cx="582" cy="114" r="1.32" fill="#111216" style="opacity:0.17;animation-delay:0.62s" />
+        <circle class="hd" cx="599" cy="114" r="1.49" fill="#111216" style="opacity:0.19;animation-delay:0.73s" />
+        <circle class="hd" cx="616" cy="114" r="1.67" fill="#111216" style="opacity:0.21;animation-delay:0.84s" />
+        <circle class="hd" cx="633" cy="114" r="1.87" fill="#111216" style="opacity:0.23;animation-delay:0.95s" />
+        <circle class="hd" cx="650" cy="114" r="2.08" fill="#111216" style="opacity:0.26;animation-delay:1.06s" />
+        <circle class="hd" cx="667" cy="114" r="2.31" fill="#111216" style="opacity:0.29;animation-delay:1.17s" />
+        <circle class="hd" cx="684" cy="114" r="2.55" fill="#111216" style="opacity:0.31;animation-delay:1.28s" />
+        <circle class="hd" cx="701" cy="114" r="2.8" fill="#111216" style="opacity:0.34;animation-delay:1.39s" />
+        <circle class="hd" cx="718" cy="114" r="3.06" fill="#111216" style="opacity:0.38;animation-delay:1.50s" />
+        <circle class="hd" cx="735" cy="114" r="3.33" fill="#2747ff" style="opacity:0.41;animation-delay:1.61s" />
+        <circle class="hd" cx="752" cy="114" r="3.61" fill="#111216" style="opacity:0.44;animation-delay:1.72s" />
+        <circle class="hd" cx="769" cy="114" r="3.9" fill="#111216" style="opacity:0.48;animation-delay:1.83s" />
+        <circle class="hd" cx="786" cy="114" r="4.19" fill="#2747ff" style="opacity:0.51;animation-delay:1.94s" />
+        <circle class="hd" cx="803" cy="114" r="4.49" fill="#2747ff" style="opacity:0.55;animation-delay:2.05s" />
+        <circle class="hd" cx="548" cy="131" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.48s" />
+        <circle class="hd" cx="565" cy="131" r="1.18" fill="#111216" style="opacity:0.15;animation-delay:0.59s" />
+        <circle class="hd" cx="582" cy="131" r="1.31" fill="#111216" style="opacity:0.17;animation-delay:0.70s" />
+        <circle class="hd" cx="599" cy="131" r="1.46" fill="#111216" style="opacity:0.18;animation-delay:0.81s" />
+        <circle class="hd" cx="616" cy="131" r="1.63" fill="#111216" style="opacity:0.20;animation-delay:0.92s" />
+        <circle class="hd" cx="633" cy="131" r="1.82" fill="#111216" style="opacity:0.23;animation-delay:1.03s" />
+        <circle class="hd" cx="650" cy="131" r="2.02" fill="#111216" style="opacity:0.25;animation-delay:1.14s" />
+        <circle class="hd" cx="667" cy="131" r="2.23" fill="#111216" style="opacity:0.28;animation-delay:1.25s" />
+        <circle class="hd" cx="684" cy="131" r="2.46" fill="#111216" style="opacity:0.30;animation-delay:1.36s" />
+        <circle class="hd" cx="701" cy="131" r="2.69" fill="#111216" style="opacity:0.33;animation-delay:1.47s" />
+        <circle class="hd" cx="718" cy="131" r="2.94" fill="#111216" style="opacity:0.36;animation-delay:1.58s" />
+        <circle class="hd" cx="735" cy="131" r="3.19" fill="#111216" style="opacity:0.39;animation-delay:1.69s" />
+        <circle class="hd" cx="752" cy="131" r="3.45" fill="#111216" style="opacity:0.42;animation-delay:1.80s" />
+        <circle class="hd" cx="769" cy="131" r="3.72" fill="#111216" style="opacity:0.45;animation-delay:1.91s" />
+        <circle class="hd" cx="786" cy="131" r="3.99" fill="#2747ff" style="opacity:0.49;animation-delay:2.02s" />
+        <circle class="hd" cx="803" cy="131" r="4.27" fill="#111216" style="opacity:0.52;animation-delay:2.13s" />
+        <circle class="hd" cx="548" cy="148" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.56s" />
+        <circle class="hd" cx="565" cy="148" r="1.18" fill="#111216" style="opacity:0.15;animation-delay:0.67s" />
+        <circle class="hd" cx="582" cy="148" r="1.29" fill="#111216" style="opacity:0.16;animation-delay:0.78s" />
+        <circle class="hd" cx="599" cy="148" r="1.44" fill="#111216" style="opacity:0.18;animation-delay:0.89s" />
+        <circle class="hd" cx="616" cy="148" r="1.6" fill="#111216" style="opacity:0.20;animation-delay:1.00s" />
+        <circle class="hd" cx="633" cy="148" r="1.77" fill="#111216" style="opacity:0.22;animation-delay:1.11s" />
+        <circle class="hd" cx="650" cy="148" r="1.96" fill="#111216" style="opacity:0.24;animation-delay:1.22s" />
+        <circle class="hd" cx="667" cy="148" r="2.16" fill="#111216" style="opacity:0.27;animation-delay:1.33s" />
+        <circle class="hd" cx="684" cy="148" r="2.36" fill="#111216" style="opacity:0.29;animation-delay:1.44s" />
+        <circle class="hd" cx="701" cy="148" r="2.58" fill="#111216" style="opacity:0.32;animation-delay:1.55s" />
+        <circle class="hd" cx="718" cy="148" r="2.81" fill="#111216" style="opacity:0.35;animation-delay:1.66s" />
+        <circle class="hd" cx="735" cy="148" r="3.04" fill="#111216" style="opacity:0.37;animation-delay:1.77s" />
+        <circle class="hd" cx="752" cy="148" r="3.29" fill="#111216" style="opacity:0.40;animation-delay:1.88s" />
+        <circle class="hd" cx="769" cy="148" r="3.54" fill="#2747ff" style="opacity:0.43;animation-delay:1.99s" />
+        <circle class="hd" cx="786" cy="148" r="3.79" fill="#2747ff" style="opacity:0.46;animation-delay:2.10s" />
+        <circle class="hd" cx="803" cy="148" r="4.06" fill="#111216" style="opacity:0.49;animation-delay:2.21s" />
+        <circle class="hd" cx="548" cy="165" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.64s" />
+        <circle class="hd" cx="565" cy="165" r="1.17" fill="#111216" style="opacity:0.15;animation-delay:0.75s" />
+        <circle class="hd" cx="582" cy="165" r="1.28" fill="#111216" style="opacity:0.16;animation-delay:0.86s" />
+        <circle class="hd" cx="599" cy="165" r="1.41" fill="#111216" style="opacity:0.18;animation-delay:0.97s" />
+        <circle class="hd" cx="616" cy="165" r="1.56" fill="#111216" style="opacity:0.20;animation-delay:1.08s" />
+        <circle class="hd" cx="633" cy="165" r="1.72" fill="#111216" style="opacity:0.21;animation-delay:1.19s" />
+        <circle class="hd" cx="650" cy="165" r="1.89" fill="#111216" style="opacity:0.24;animation-delay:1.30s" />
+        <circle class="hd" cx="667" cy="165" r="2.08" fill="#111216" style="opacity:0.26;animation-delay:1.41s" />
+        <circle class="hd" cx="684" cy="165" r="2.27" fill="#111216" style="opacity:0.28;animation-delay:1.52s" />
+        <circle class="hd" cx="701" cy="165" r="2.47" fill="#111216" style="opacity:0.30;animation-delay:1.63s" />
+        <circle class="hd" cx="718" cy="165" r="2.68" fill="#111216" style="opacity:0.33;animation-delay:1.74s" />
+        <circle class="hd" cx="735" cy="165" r="2.9" fill="#111216" style="opacity:0.36;animation-delay:1.85s" />
+        <circle class="hd" cx="752" cy="165" r="3.13" fill="#2747ff" style="opacity:0.38;animation-delay:1.96s" />
+        <circle class="hd" cx="769" cy="165" r="3.36" fill="#111216" style="opacity:0.41;animation-delay:2.07s" />
+        <circle class="hd" cx="786" cy="165" r="3.59" fill="#111216" style="opacity:0.44;animation-delay:2.18s" />
+        <circle class="hd" cx="803" cy="165" r="3.84" fill="#111216" style="opacity:0.47;animation-delay:2.29s" />
+        <circle class="hd" cx="548" cy="182" r="1.1" fill="#111216" style="opacity:0.14;animation-delay:0.72s" />
+        <circle class="hd" cx="565" cy="182" r="1.17" fill="#111216" style="opacity:0.15;animation-delay:0.83s" />
+        <circle class="hd" cx="582" cy="182" r="1.27" fill="#111216" style="opacity:0.16;animation-delay:0.94s" />
+        <circle class="hd" cx="599" cy="182" r="1.39" fill="#111216" style="opacity:0.17;animation-delay:1.05s" />
+        <circle class="hd" cx="616" cy="182" r="1.52" fill="#111216" style="opacity:0.19;animation-delay:1.16s" />
+        <circle class="hd" cx="633" cy="182" r="1.67" fill="#111216" style="opacity:0.21;animation-delay:1.27s" />
+        <circle class="hd" cx="650" cy="182" r="1.83" fill="#111216" style="opacity:0.23;animation-delay:1.38s" />
+        <circle class="hd" cx="667" cy="182" r="2" fill="#111216" style="opacity:0.25;animation-delay:1.49s" />
+        <circle class="hd" cx="684" cy="182" r="2.18" fill="#111216" style="opacity:0.27;animation-delay:1.60s" />
+        <circle class="hd" cx="701" cy="182" r="2.36" fill="#111216" style="opacity:0.29;animation-delay:1.71s" />
+        <circle class="hd" cx="718" cy="182" r="2.56" fill="#111216" style="opacity:0.31;animation-delay:1.82s" />
+        <circle class="hd" cx="735" cy="182" r="2.76" fill="#2747ff" style="opacity:0.34;animation-delay:1.93s" />
+        <circle class="hd" cx="752" cy="182" r="2.96" fill="#111216" style="opacity:0.36;animation-delay:2.04s" />
+        <circle class="hd" cx="769" cy="182" r="3.18" fill="#111216" style="opacity:0.39;animation-delay:2.15s" />
+        <circle class="hd" cx="786" cy="182" r="3.4" fill="#111216" style="opacity:0.42;animation-delay:2.26s" />
+        <circle class="hd" cx="803" cy="182" r="3.62" fill="#2747ff" style="opacity:0.44;animation-delay:2.37s" />
+      </g>
+      <rect x="1" y="1" width="560" height="210" rx="15" fill="url(#heroFade)" />
+      <line x1="36" y1="158" x2="500" y2="158" stroke="#dcdee3" stroke-opacity="0.7" />
+      <circle class="live-dot" cx="41" cy="40" r="3.8" fill="#22c55e" />
+      <text class="mono" x="53" y="44" fill="#2747ff" font-size="10.5" font-weight="600" letter-spacing="0.06em">FULL-STACK DEVELOPER &amp; DATA ANALYST · RIZAL, PH</text>
+      <text class="sans" x="36" y="92" fill="#111216" font-size="34" font-weight="800" letter-spacing="-0.03em">Nick Jamesly Figuracion</text>
+      <text class="sans" x="36" y="122" fill="#565a64" font-size="14">Building full-stack applications that turn complex data into</text>
+      <text class="sans" x="36" y="142" fill="#565a64" font-size="14">clear, explainable tools — from live markets to local OCR &amp; AI.</text>
+      <text class="mono" x="36" y="182" fill="#6e7380" font-size="11" letter-spacing="0.01em">BSCS Data Science · TIP &apos;27   •   4 Full-Stack Apps   •   600+ Tests</text>
+      <rect class="hero-sheen" x="0" y="0" width="60" height="212" fill="#2747ff" opacity="0" />
+    
+</svg>

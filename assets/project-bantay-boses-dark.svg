@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="300" viewBox="0 0 412 300" role="img" aria-label="Bantay-Boses - Offline Filipino SMS and Email Scam Checker">
+  <title>Bantay-Boses - Offline Filipino SMS and Email Scam Checker</title>
+  <defs>
+      <linearGradient id="bbGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#115e59"/>
+        <stop offset="100%" stop-color="#0d9488"/>
+      </linearGradient>
+      <clipPath id="bbClip">
+        <rect x="30" y="108" width="352" height="80" rx="8" />
+      </clipPath>
+    </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes bbScan {
+        0% { transform: translateX(-40px); opacity: 0; }
+        20% { opacity: 0.25; }
+        80% { opacity: 0.25; }
+        100% { transform: translateX(390px); opacity: 0; }
+      }
+      @keyframes bbPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.48; }
+      }
+      .bb-sweep { animation: bbScan 3.4s ease-in-out infinite; }
+      .bb-alert { animation: bbPulse 2s ease-in-out infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect width="412" height="300" rx="16" fill="url(#bbGrad)" />
+      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">Bantay-Boses</text>
+      <rect x="292" y="21" width="98" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
+      <text class="mono" x="341" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">20/20 caught</text>
+      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">Offline Filipino SMS &amp; email scam checker</text>
+      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">with Taglish warnings &amp; optional local AI.</text>
+
+      <rect x="18" y="96" width="376" height="156" rx="11" fill="#111318" stroke="#262931" />
+      <rect x="30" y="108" width="352" height="80" rx="8" fill="#1a1e28" stroke="#2e3445" />
+      <text class="mono" x="44" y="135" fill="#ecedef" font-size="10.6">SMS: &quot;URGENT! Your bank account is locked.&quot;</text>
+      <text class="mono" x="44" y="164" fill="#9a9ea8" font-size="10.6">&quot;Reply</text>
+      <rect class="bb-alert" x="90" y="149" width="38" height="22" rx="5" fill="rgba(251,113,133,0.15)" stroke="#fb7185" stroke-width="0.9" />
+      <text class="mono bb-alert" x="109" y="164" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="700">OTP</text>
+      <text class="mono" x="135" y="164" fill="#9a9ea8" font-size="10.6">at</text>
+      <rect class="bb-alert" x="155" y="149" width="122" height="22" rx="5" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="0.9" />
+      <text class="mono bb-alert" x="216" y="164" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">bit.ly/verify-ph</text>
+      <text class="mono" x="281" y="164" fill="#9a9ea8" font-size="10.6">&quot;</text>
+
+      <g clip-path="url(#bbClip)">
+        <rect class="bb-sweep" x="30" y="108" width="32" height="80" fill="#14b8a6" opacity="0" />
+      </g>
+
+      <rect x="30" y="198" width="352" height="40" rx="8" fill="rgba(251,113,133,0.15)" stroke="#fb7185" stroke-opacity="0.45" />
+      <circle class="bb-alert" cx="46" cy="218" r="4" fill="#fb7185" />
+      <text class="mono" x="58" y="222" fill="#fb7185" font-size="9.9" font-weight="700">SCAM ALERT · OTP + Lookalike Link</text>
+      <text class="mono" x="370" y="222" text-anchor="end" fill="#9a9ea8" font-size="9.4" font-weight="600">OFFLINE · &lt;5s</text>
+
+      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">Next.js · FastAPI · SQLite · Qwen2.5 · Tesseract</text>
+    
+</svg>

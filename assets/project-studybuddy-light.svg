@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="300" viewBox="0 0 412 300" role="img" aria-label="StudyBuddy - Focus Workspace with Optional Local Computer Vision">
+  <title>StudyBuddy - Focus Workspace with Optional Local Computer Vision</title>
+  <defs>
+      <linearGradient id="sbGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4f46e5"/>
+        <stop offset="100%" stop-color="#6366f1"/>
+      </linearGradient>
+    </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes ringSweep {
+        0% { stroke-dashoffset: 38; }
+        50% { stroke-dashoffset: 145; }
+        100% { stroke-dashoffset: 38; }
+      }
+      @keyframes waveBar {
+        0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+        50% { transform: scaleY(1); opacity: 1; }
+      }
+      @keyframes sbPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      .sb-ring { animation: ringSweep 6s ease-in-out infinite; }
+      .sb-bar {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: waveBar 1.4s ease-in-out infinite;
+      }
+      .sb-dot { animation: sbPulse 2s ease-in-out infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect width="412" height="300" rx="16" fill="url(#sbGrad)" />
+      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">StudyBuddy</text>
+      <rect x="266" y="21" width="124" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
+      <text class="mono" x="328" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">0 frames uploaded</text>
+      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">Focus workspace with optional local CV</text>
+      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">reminders — camera-off &amp; browser modes.</text>
+
+      <rect x="18" y="96" width="376" height="156" rx="11" fill="rgba(12,14,34,0.36)" stroke="rgba(255,255,255,0.20)" />
+
+      <circle cx="88" cy="174" r="42" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="6" />
+      <circle class="sb-ring" cx="88" cy="174" r="42" fill="none" stroke="#6ee7b7" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="38" transform="rotate(-90 88 174)" />
+      <text class="mono" x="88" y="173" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">25:00</text>
+      <text class="mono" x="88" y="190" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" letter-spacing="0.1em">FOCUS</text>
+
+      <circle class="sb-dot" cx="161" cy="126" r="3.5" fill="#6ee7b7" />
+      <text class="mono" x="171" y="130" fill="#ffffff" font-size="9.6" font-weight="700" letter-spacing="0.06em">LOCAL ENGINE · ACTIVE</text>
+      <rect class="sb-bar" x="158" y="170" width="5" height="12" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.00s;animation-duration:1.10s" />
+      <rect class="sb-bar" x="168" y="165" width="5" height="22" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.09s;animation-duration:1.28s" />
+      <rect class="sb-bar" x="178" y="159" width="5" height="34" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.18s;animation-duration:1.46s" />
+      <rect class="sb-bar" x="188" y="167" width="5" height="18" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.27s;animation-duration:1.64s" />
+      <rect class="sb-bar" x="198" y="155" width="5" height="42" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.36s;animation-duration:1.82s" />
+      <rect class="sb-bar" x="208" y="162" width="5" height="28" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.45s;animation-duration:1.10s" />
+      <rect class="sb-bar" x="218" y="168" width="5" height="16" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.54s;animation-duration:1.28s" />
+      <rect class="sb-bar" x="228" y="153" width="5" height="46" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.63s;animation-duration:1.46s" />
+      <rect class="sb-bar" x="238" y="161" width="5" height="30" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.72s;animation-duration:1.64s" />
+      <rect class="sb-bar" x="248" y="166" width="5" height="20" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.81s;animation-duration:1.82s" />
+      <rect class="sb-bar" x="258" y="157" width="5" height="38" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.90s;animation-duration:1.10s" />
+      <rect class="sb-bar" x="268" y="152" width="5" height="48" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:0.99s;animation-duration:1.28s" />
+      <rect class="sb-bar" x="278" y="164" width="5" height="24" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.08s;animation-duration:1.46s" />
+      <rect class="sb-bar" x="288" y="169" width="5" height="14" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.17s;animation-duration:1.64s" />
+      <rect class="sb-bar" x="298" y="156" width="5" height="40" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.26s;animation-duration:1.82s" />
+      <rect class="sb-bar" x="308" y="160" width="5" height="32" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.35s;animation-duration:1.10s" />
+      <rect class="sb-bar" x="318" y="167" width="5" height="18" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.44s;animation-duration:1.28s" />
+      <rect class="sb-bar" x="328" y="154" width="5" height="44" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.53s;animation-duration:1.46s" />
+      <rect class="sb-bar" x="338" y="163" width="5" height="26" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.62s;animation-duration:1.64s" />
+      <rect class="sb-bar" x="348" y="168" width="5" height="16" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.71s;animation-duration:1.82s" />
+      <rect class="sb-bar" x="358" y="161" width="5" height="30" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.80s;animation-duration:1.10s" />
+      <rect class="sb-bar" x="368" y="169" width="5" height="14" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:1.89s;animation-duration:1.28s" />
+      <text class="mono" x="158" y="226" fill="rgba(255,255,255,0.78)" font-size="9.6">2 Engines · Python &amp; Browser · 45+ Tests</text>
+
+      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">Vite · FastAPI · OpenCV · MediaPipe · YOLOv8</text>
+    
+</svg>

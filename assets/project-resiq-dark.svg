@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="300" viewBox="0 0 412 300" role="img" aria-label="Resiq - Philippine Receipt OCR and Expense Journal">
+  <title>Resiq - Philippine Receipt OCR and Expense Journal</title>
+  <defs>
+      <linearGradient id="rqGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#c2410c"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+      <clipPath id="rqClip">
+        <rect x="30" y="108" width="168" height="132" rx="7" />
+      </clipPath>
+    </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes scanSweep {
+        0% { transform: translateY(112px); opacity: 0.9; }
+        50% { transform: translateY(230px); opacity: 0.9; }
+        100% { transform: translateY(112px); opacity: 0.9; }
+      }
+      @keyframes badgeGlow {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.65; }
+      }
+      .rq-scan { animation: scanSweep 3.2s ease-in-out infinite; }
+      .rq-ready { animation: badgeGlow 2.4s ease-in-out infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect width="412" height="300" rx="16" fill="url(#rqGrad)" />
+      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">Resiq</text>
+      <rect x="312" y="21" width="78" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
+      <text class="mono" x="351" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">85+ tests</text>
+      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">Philippine receipt OCR to expense journal</text>
+      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">with exact 12% VAT math verification.</text>
+
+      <rect x="18" y="96" width="376" height="156" rx="11" fill="#111318" stroke="#262931" />
+      <rect x="30" y="108" width="168" height="132" rx="7" fill="#191c24" stroke="#2d3240" />
+
+      <text class="mono" x="40" y="128" fill="#e6e8ee" font-size="9" font-weight="700">OR #0482 · PH RECEIPT</text>
+      <line x1="40" y1="136" x2="188" y2="136" stroke="#2d3240" stroke-dasharray="3,2" />
+      <text class="mono" x="40" y="152" fill="#8f96a8" font-size="8.8">TIN 009-421-880</text>
+      <rect x="37" y="160" width="154" height="16" rx="3" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="0.7" />
+      <text class="mono" x="42" y="172" fill="#e6e8ee" font-size="8.8">VATable  P1,250.00</text>
+      <rect x="37" y="182" width="154" height="16" rx="3" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="0.7" />
+      <text class="mono" x="42" y="194" fill="#e6e8ee" font-size="8.8">12% VAT    P150.00</text>
+      <line x1="40" y1="207" x2="188" y2="207" stroke="#2d3240" />
+      <rect x="37" y="213" width="154" height="18" rx="3" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-opacity="0.55" stroke-width="0.8" />
+      <text class="mono" x="42" y="225" fill="#e6e8ee" font-size="9" font-weight="700">TOTAL    P1,400.00</text>
+
+      <g clip-path="url(#rqClip)">
+        <rect class="rq-scan" x="30" y="0" width="168" height="3" fill="#f97316" />
+      </g>
+
+      <rect x="210" y="108" width="172" height="132" rx="7" fill="#1d2027" stroke="#2d313c" />
+      <text class="mono" x="222" y="128" fill="#727785" font-size="9.2" font-weight="700" letter-spacing="0.05em">CHECKS</text>
+      <text class="sans" x="222" y="148" fill="#9a9ea8" font-size="10.2">Engine</text>
+      <text class="mono" x="370" y="148" text-anchor="end" fill="#ecedef" font-size="10.2" font-weight="600">PaddleOCR</text>
+      <text class="sans" x="222" y="168" fill="#9a9ea8" font-size="10.2">12% VAT</text>
+      <text class="mono" x="370" y="168" text-anchor="end" fill="#34d399" font-size="10.2" font-weight="700">Exact Match</text>
+      <text class="sans" x="222" y="188" fill="#9a9ea8" font-size="10.2">Variance</text>
+      <text class="mono" x="370" y="188" text-anchor="end" fill="#ecedef" font-size="10.2" font-weight="600">P 0.00</text>
+      <rect class="rq-ready" x="222" y="204" width="148" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-opacity="0.45" />
+      <text class="mono rq-ready" x="296" y="221" text-anchor="middle" fill="#34d399" font-size="10.2" font-weight="700">✓ Ready to save</text>
+
+      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">Next.js · FastAPI · PostgreSQL · OpenCV</text>
+    
+</svg>
