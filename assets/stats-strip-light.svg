@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="108" viewBox="0 0 840 108" role="img" aria-label="Portfolio highlights: 4 applications, 600+ automated tests, 12 live markets">
+  <title>Portfolio highlights: 4 applications, 600+ automated tests, 12 live markets</title>
+  <defs>
+      <clipPath id="statsClip">
+        <rect x="0.5" y="0.5" width="839" height="107" rx="12" />
+      </clipPath>
+    </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes topRule {
+        0% { transform: translateX(-220px); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(880px); opacity: 0; }
+      }
+      @keyframes valBreath {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.78; }
+      }
+      .st-rule { animation: topRule 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+      .st-val { animation: valBreath 4.2s ease-in-out infinite; }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect x="0.5" y="0.5" width="839" height="107" rx="12" fill="#ffffff" stroke="#dcdee3" />
+      <g clip-path="url(#statsClip)">
+        <rect class="st-rule" x="0" y="0" width="160" height="2" fill="#2747ff" opacity="0" />
+      </g>
+      
+      
+      <text class="sans st-val" x="32" y="58" fill="#111216" font-size="38" font-weight="700" letter-spacing="-0.03em" style="animation-delay:0s">4</text>
+      <text class="sans" x="32" y="82" fill="#565a64" font-size="12">Full-stack applications built</text>
+      <line x1="280" y1="18" x2="280" y2="90" stroke="#dcdee3" />
+      <text class="sans st-val" x="312" y="58" fill="#111216" font-size="38" font-weight="700" letter-spacing="-0.03em" style="animation-delay:0.5s">600+</text>
+      <text class="sans" x="312" y="82" fill="#565a64" font-size="12">Automated tests across my projects</text>
+      <line x1="560" y1="18" x2="560" y2="90" stroke="#dcdee3" />
+      <text class="sans st-val" x="592" y="58" fill="#111216" font-size="38" font-weight="700" letter-spacing="-0.03em" style="animation-delay:1s">12</text>
+      <text class="sans" x="592" y="82" fill="#565a64" font-size="12">Markets scored live in MacroFlow</text>
+    
+</svg>

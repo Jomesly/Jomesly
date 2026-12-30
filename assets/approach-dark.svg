@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="312" viewBox="0 0 412 312" role="img" aria-label="How I work: Ask, Build, Test">
+  <title>How I work: Ask, Build, Test</title>
+  <defs></defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    
+      @keyframes apCycle {
+        0%, 100% { opacity: 0.25; transform: scale(0.8); }
+        30% { opacity: 1; transform: scale(1.25); }
+      }
+      .ap-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: apCycle 4.2s ease-in-out infinite;
+      }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  
+      <rect x="0.5" y="0.5" width="411" height="311" rx="12" fill="#ecedef" stroke="#262931" />
+      <text class="mono" x="26" y="34" fill="#2747ff" font-size="10.5" font-weight="700" letter-spacing="0.08em">HOW I WORK</text>
+      <text class="mono" x="386" y="34" text-anchor="end" fill="#4b505c" font-size="10">TIP &apos;27</text>
+      <line x1="26" y1="48" x2="386" y2="48" stroke="rgba(17,18,22,0.16)" />
+      <line x1="34" y1="88" x2="34" y2="236" stroke="rgba(17,18,22,0.16)" stroke-width="2" />
+      
+      <circle cx="34" cy="88" r="6" fill="#ecedef" stroke="#2747ff" stroke-width="2.2" />
+      <circle class="ap-dot" cx="34" cy="88" r="2.6" fill="#2747ff" style="animation-delay:0s" />
+      <text class="sans" x="56" y="94" fill="#2747ff" font-size="21" font-weight="700" letter-spacing="-0.02em">Ask</text>
+      <text class="sans" x="56" y="114" fill="#111216" font-size="11.8">Review the workflow and define a</text>
+      <text class="sans" x="56" y="130" fill="#4b505c" font-size="11.8">useful outcome before picking tech.</text>
+      <circle cx="34" cy="162" r="6" fill="#ecedef" stroke="#2747ff" stroke-width="2.2" />
+      <circle class="ap-dot" cx="34" cy="162" r="2.6" fill="#2747ff" style="animation-delay:1.4s" />
+      <text class="sans" x="56" y="168" fill="#2747ff" font-size="21" font-weight="700" letter-spacing="-0.02em">Build</text>
+      <text class="sans" x="56" y="188" fill="#111216" font-size="11.8">Connect UI, logic, and data with clear</text>
+      <text class="sans" x="56" y="204" fill="#4b505c" font-size="11.8">controls and graceful error handling.</text>
+      <circle cx="34" cy="236" r="6" fill="#ecedef" stroke="#2747ff" stroke-width="2.2" />
+      <circle class="ap-dot" cx="34" cy="236" r="2.6" fill="#2747ff" style="animation-delay:2.8s" />
+      <text class="sans" x="56" y="242" fill="#2747ff" font-size="21" font-weight="700" letter-spacing="-0.02em">Test</text>
+      <text class="sans" x="56" y="262" fill="#111216" font-size="11.8">Check user flows, data rules, and state</text>
+      <text class="sans" x="56" y="278" fill="#4b505c" font-size="11.8">limits honestly so results hold up.</text>
+    
+</svg>

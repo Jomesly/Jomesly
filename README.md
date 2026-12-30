@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://nick-jamesly-portfolio.vercel.app">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img alt="Nick Jamesly Figuracion — Full-Stack Developer &amp; Data Analyst" src="./assets/hero-dark.svg" width="100%" /></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" /><img alt="Nick Jamesly M. Figuracion, Full-Stack Developer and Data Analyst" src="./assets/hero-dark.svg" width="100%" /></picture>
   </a>
 </p>
 
@@ -10,11 +10,15 @@
   <a href="mailto:jameslyfiguracion@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/link-email-light.svg" /><img alt="Send an email" src="./assets/link-email-dark.svg" width="32.4%" /></picture></a>
 </p>
 
-### Featured Projects
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-strip-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stats-strip-light.svg" /><img alt="4 full-stack applications built, 600+ automated tests, 12 markets scored live in MacroFlow" src="./assets/stats-strip-dark.svg" width="100%" /></picture>
+</p>
+
+### Selected work
 
 <p align="center">
   <a href="https://macro-flow-ecru.vercel.app/">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-macroflow-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-macroflow-light.svg" /><img alt="MacroFlow — Live macro dashboard and trading journal" src="./assets/project-macroflow-dark.svg" width="100%" /></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-macroflow-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-macroflow-light.svg" /><img alt="MacroFlow, live macro dashboard and trading journal" src="./assets/project-macroflow-dark.svg" width="100%" /></picture>
   </a>
 </p>
 
@@ -27,19 +31,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jomesly/Resiq"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-resiq-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-resiq-light.svg" /><img alt="Resiq — Philippine receipt OCR to expense journal" src="./assets/project-resiq-dark.svg" width="49%" /></picture></a>
-  <a href="https://github.com/Jomesly/StudyBuddy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-studybuddy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-studybuddy-light.svg" /><img alt="StudyBuddy — Focus workspace with optional local CV reminders" src="./assets/project-studybuddy-dark.svg" width="49%" /></picture></a>
+  <a href="https://github.com/Jomesly/Resiq"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-resiq-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-resiq-light.svg" /><img alt="Resiq, Philippine receipt OCR to expense journal" src="./assets/project-resiq-dark.svg" width="49%" /></picture></a>
+  <a href="https://github.com/Jomesly/StudyBuddy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-studybuddy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-studybuddy-light.svg" /><img alt="StudyBuddy, focus workspace with optional local reminders" src="./assets/project-studybuddy-dark.svg" width="49%" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jomesly/Bantay-Boses"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-bantay-boses-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-bantay-boses-light.svg" /><img alt="Bantay-Boses — Offline Filipino SMS and email scam checker" src="./assets/project-bantay-boses-dark.svg" width="49%" /></picture></a>
-  <a href="https://nick-jamesly-portfolio.vercel.app/about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-snapshot-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stats-snapshot-light.svg" /><img alt="At a glance — Verified portfolio metrics" src="./assets/stats-snapshot-dark.svg" width="49%" /></picture></a>
+  <a href="https://github.com/Jomesly/Bantay-Boses"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-bantay-boses-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-bantay-boses-light.svg" /><img alt="Bantay-Boses, offline scam checker for Filipino SMS and email" src="./assets/project-bantay-boses-dark.svg" width="49%" /></picture></a>
+  <a href="https://nick-jamesly-portfolio.vercel.app/about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/approach-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/approach-light.svg" /><img alt="How I work: Ask, Build, Test" src="./assets/approach-dark.svg" width="49%" /></picture></a>
 </p>
 
 ### Toolkit
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light.svg" /><img alt="Toolkit — Data &amp; analysis, Frontend, Backend, Testing &amp; DevOps" src="./assets/toolkit-dark.svg" width="100%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/toolkit-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light.svg" /><img alt="Toolkit: Data &amp; analysis, Frontend, Backend, Testing &amp; DevOps" src="./assets/toolkit-dark.svg" width="100%" /></picture>
 </p>
 
 ### Certifications

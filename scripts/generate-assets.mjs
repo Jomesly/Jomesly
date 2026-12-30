@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +7,11 @@ const rootDir = join(__dirname, "..");
 const assetsDir = join(rootDir, "assets");
 
 mkdirSync(assetsDir, { recursive: true });
+for (const entry of readdirSync(assetsDir)) {
+  if (entry.endsWith(".svg")) {
+    rmSync(join(assetsDir, entry));
+  }
+}
 
 const SANS =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -35,97 +40,72 @@ const LINKS = {
 };
 
 const themes = {
-  dark: {
-    name: "dark",
-    bg: "#0e0f12",
-    cardBg: "#16181d",
-    cardBgAlt: "#1d2027",
-    innerCard: "#111318",
-    innerSoft: "#191c23",
-    border: "#262931",
-    borderSoft: "#2d313c",
-    ink: "#ecedef",
-    muted: "#9a9ea8",
-    subtle: "#727785",
-    accent: "#6276ff",
-    accentSoft: "rgba(98,118,255,0.16)",
-    pillBg: "#1d2027",
-    pillBorder: "#2e323e",
-    pillText: "#d8dbe3",
-    ctaBg: "#ecedef",
-    ctaText: "#111216",
-    dotColor: "#ecedef",
-    dotAccent: "#6276ff",
-    trackBg: "#252934",
-    emerald: "#34d399",
-    emeraldSoft: "rgba(52,211,153,0.14)",
-    rose: "#fb7185",
-    roseSoft: "rgba(251,113,133,0.15)",
-    amber: "#fbbf24",
-    amberSoft: "rgba(251,191,36,0.15)",
-    macroGradA: "#1e3a8a",
-    macroGradB: "#3b57ff",
-    resiqGradA: "#c2410c",
-    resiqGradB: "#ea580c",
-    studyGradA: "#3730a3",
-    studyGradB: "#4f46e5",
-    bantayGradA: "#115e59",
-    bantayGradB: "#0d9488",
-    statsGradA: "#b45309",
-    statsGradB: "#d97706",
-    receiptPaper: "#191c24",
-    receiptBorder: "#2d3240",
-    receiptInk: "#e6e8ee",
-    receiptMuted: "#8f96a8",
-    smsBubbleBg: "#1a1e28",
-    smsBubbleBorder: "#2e3445",
-  },
   light: {
     name: "light",
     bg: "#f4f5f7",
-    cardBg: "#ffffff",
-    cardBgAlt: "#f4f5f7",
-    innerCard: "#ffffff",
-    innerSoft: "#f4f5f7",
+    surface: "#ffffff",
+    surface2: "#eceef2",
     border: "#dcdee3",
-    borderSoft: "#e5e7ec",
     ink: "#111216",
     muted: "#565a64",
-    subtle: "#6e7380",
     accent: "#2747ff",
+    onAccent: "#ffffff",
     accentSoft: "rgba(39,71,255,0.10)",
-    pillBg: "#f4f5f7",
-    pillBorder: "#dcdee3",
-    pillText: "#262931",
-    ctaBg: "#111216",
-    ctaText: "#ffffff",
-    dotColor: "#111216",
+    accentBorder: "rgba(39,71,255,0.34)",
+    accentPillBorder: "rgba(255,255,255,0.34)",
+    invertedBg: "#111216",
+    invertedText: "#f4f5f7",
+    invertedMuted: "#b6bac4",
+    invertedAccent: "#6276ff",
+    invertedBorder: "rgba(244,245,247,0.26)",
+    invertedRail: "rgba(244,245,247,0.18)",
+    trackBg: "#dcdee3",
+    dotInk: "#111216",
     dotAccent: "#2747ff",
-    trackBg: "#e3e6ee",
-    emerald: "#059669",
-    emeraldSoft: "rgba(5,150,105,0.11)",
-    rose: "#e11d48",
-    roseSoft: "rgba(225,29,72,0.10)",
-    amber: "#d97706",
-    amberSoft: "rgba(217,119,6,0.12)",
-    macroGradA: "#2747ff",
-    macroGradB: "#4b66ff",
-    resiqGradA: "#ea580c",
-    resiqGradB: "#f97316",
-    studyGradA: "#4f46e5",
-    studyGradB: "#6366f1",
-    bantayGradA: "#0f766e",
-    bantayGradB: "#14b8a6",
-    statsGradA: "#d97706",
-    statsGradB: "#f59e0b",
-    receiptPaper: "#f8f9fc",
-    receiptBorder: "#dcdee3",
-    receiptInk: "#111216",
-    receiptMuted: "#5d6370",
-    smsBubbleBg: "#f6f7fb",
-    smsBubbleBorder: "#dde1ec",
+  },
+  dark: {
+    name: "dark",
+    bg: "#0e0f12",
+    surface: "#16181d",
+    surface2: "#1d2027",
+    border: "#262931",
+    ink: "#ecedef",
+    muted: "#9a9ea8",
+    accent: "#6276ff",
+    onAccent: "#0e0f12",
+    accentSoft: "rgba(98,118,255,0.14)",
+    accentBorder: "rgba(98,118,255,0.40)",
+    accentPillBorder: "rgba(14,15,18,0.28)",
+    invertedBg: "#ecedef",
+    invertedText: "#111216",
+    invertedMuted: "#4b505c",
+    invertedAccent: "#2747ff",
+    invertedBorder: "rgba(17,18,22,0.24)",
+    invertedRail: "rgba(17,18,22,0.16)",
+    trackBg: "#262931",
+    dotInk: "#ecedef",
+    dotAccent: "#6276ff",
   },
 };
+
+const TOOLKIT_GROUPS = [
+  {
+    name: "Data & analysis",
+    items: ["Python", "SQL", "PostgreSQL", "SQLite", "NumPy", "Recharts", "OpenCV"],
+  },
+  {
+    name: "Frontend",
+    items: ["TypeScript", "JavaScript", "HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    name: "Backend",
+    items: ["FastAPI", "SQLAlchemy", "Supabase", "Redis"],
+  },
+  {
+    name: "Testing & DevOps",
+    items: ["Git", "GitHub Actions", "Docker", "Vercel", "Playwright", "pytest", "Vitest"],
+  },
+];
 
 function escapeXml(value) {
   return String(value)
@@ -145,8 +125,8 @@ function layoutPills(
     height = 24,
     gapX = 6,
     gapY = 6,
-    fontSize = 11,
-    charWidth = 6.5,
+    fontSize = 10.5,
+    charWidth = 6.3,
     padX = 10,
   }
 ) {
@@ -165,6 +145,16 @@ function layoutPills(
   }
 
   return placed;
+}
+
+function renderPillRow(pills, { fill, stroke, text }) {
+  return pills
+    .map(
+      (p) =>
+        `<rect x="${p.x}" y="${p.y}" width="${p.width}" height="${p.height}" rx="${p.height / 2}" fill="${fill}" stroke="${stroke}" />` +
+        `<text class="mono" x="${p.x + p.width / 2}" y="${p.y + Math.round(p.height * 0.67)}" text-anchor="middle" fill="${text}" font-size="${p.fontSize}" font-weight="500">${escapeXml(p.label)}</text>`
+    )
+    .join("\n      ");
 }
 
 function svgShell({ width, height, title, defs = "", style = "", body }) {
@@ -186,26 +176,27 @@ function svgShell({ width, height, title, defs = "", style = "", body }) {
 
 function renderHero(t) {
   const dots = [];
-  const cols = 16;
-  const rows = 10;
-  const startX = 548;
-  const startY = 29;
-  const stepX = 17;
-  const stepY = 17;
+  const cols = 15;
+  const rows = 11;
+  const startX = 540;
+  const startY = 21;
+  const step = 19;
 
   for (let row = 0; row < rows; row += 1) {
     for (let col = 0; col < cols; col += 1) {
       const nx = col / (cols - 1);
       const ny = Math.abs((row - (rows - 1) / 2) / ((rows - 1) / 2));
-      const curve = Math.pow(nx, 1.35) * (1 - ny * 0.28);
-      const radius = Number((1.1 + curve * 3.5).toFixed(2));
-      const cx = startX + col * stepX;
-      const cy = startY + row * stepY;
-      const delay = (col * 0.11 + row * 0.08).toFixed(2);
+      const curve = Math.pow(nx, 1.25) * (1 - ny * 0.25);
+      const radius = Number((1.1 + curve * 3.1).toFixed(2));
+      const cx = startX + col * step;
+      const cy = startY + row * step;
+      const delay = (col * 0.1 + row * 0.08).toFixed(2);
       const isAccent =
-        col >= 11 && ((row + col) % 4 === 0 || (col === 14 && row >= 2 && row <= 7));
-      const fill = isAccent ? t.dotAccent : t.dotColor;
-      const baseOpacity = (0.14 + curve * 0.42).toFixed(2);
+        col >= 9 && ((row + col) % 3 === 0 || (col >= 13 && row >= 2 && row <= 8));
+      const fill = isAccent ? t.dotAccent : t.dotInk;
+      const baseOpacity = isAccent
+        ? (0.28 + curve * 0.44).toFixed(2)
+        : (0.1 + curve * 0.28).toFixed(2);
 
       dots.push(
         `<circle class="hd" cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" style="opacity:${baseOpacity};animation-delay:${delay}s" />`
@@ -215,52 +206,59 @@ function renderHero(t) {
 
   return svgShell({
     width: 840,
-    height: 212,
-    title: "Nick Jamesly Figuracion - Full-Stack Developer and Data Analyst",
+    height: 232,
+    title: "Nick Jamesly M. Figuracion, Full-Stack Developer and Data Analyst",
     defs: `
-      <linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${t.cardBg}" stop-opacity="0.96"/>
-        <stop offset="56%" stop-color="${t.cardBg}" stop-opacity="0.92"/>
-        <stop offset="100%" stop-color="${t.cardBg}" stop-opacity="0"/>
+      <linearGradient id="heroMask" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${t.surface}" stop-opacity="1"/>
+        <stop offset="68%" stop-color="${t.surface}" stop-opacity="0.96"/>
+        <stop offset="100%" stop-color="${t.surface}" stop-opacity="0"/>
       </linearGradient>
+      <clipPath id="heroClip">
+        <rect x="0.5" y="0.5" width="839" height="231" rx="12" />
+      </clipPath>
     `,
     style: `
-      @keyframes dotWave {
-        0%, 100% { opacity: 0.20; transform: scale(0.92); }
-        50% { opacity: 0.95; transform: scale(1.06); }
+      @keyframes dotReveal {
+        0%, 100% { opacity: 0.16; transform: scale(0.9); }
+        50% { opacity: 0.92; transform: scale(1.08); }
       }
-      @keyframes livePulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
-      }
-      @keyframes subtleScan {
-        0% { transform: translateX(-80px); opacity: 0; }
-        25% { opacity: 0.16; }
-        75% { opacity: 0.16; }
+      @keyframes edgeGlide {
+        0% { transform: translateX(-200px); opacity: 0; }
+        20% { opacity: 0.95; }
+        80% { opacity: 0.95; }
         100% { transform: translateX(880px); opacity: 0; }
+      }
+      @keyframes arrowShift {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(2px, -2px); }
       }
       .hd {
         transform-box: fill-box;
         transform-origin: center;
-        animation: dotWave 3.2s ease-in-out infinite;
+        animation: dotReveal 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
       }
-      .live-dot { animation: livePulse 2s ease-in-out infinite; }
-      .hero-sheen { animation: subtleScan 7.5s ease-in-out infinite; }
+      .hero-edge { animation: edgeGlide 5.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+      .hero-arrow { animation: arrowShift 2.8s ease-in-out infinite; }
     `,
     body: `
-      <rect x="0.5" y="0.5" width="839" height="211" rx="16" fill="${t.cardBg}" stroke="${t.border}" />
-      <g clip-path="none">
+      <rect x="0.5" y="0.5" width="839" height="231" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <g clip-path="url(#heroClip)">
         ${dots.join("\n        ")}
+        <rect x="0" y="0" width="560" height="232" fill="url(#heroMask)" />
+        <rect class="hero-edge" x="0" y="0" width="190" height="2.5" fill="${t.accent}" opacity="0" />
       </g>
-      <rect x="1" y="1" width="560" height="210" rx="15" fill="url(#heroFade)" />
-      <line x1="36" y1="158" x2="500" y2="158" stroke="${t.border}" stroke-opacity="0.7" />
-      <circle class="live-dot" cx="41" cy="40" r="3.8" fill="#22c55e" />
-      <text class="mono" x="53" y="44" fill="${t.accent}" font-size="10.5" font-weight="600" letter-spacing="0.06em">${escapeXml("FULL-STACK DEVELOPER & DATA ANALYST · RIZAL, PH")}</text>
-      <text class="sans" x="36" y="92" fill="${t.ink}" font-size="34" font-weight="800" letter-spacing="-0.03em">${escapeXml("Nick Jamesly Figuracion")}</text>
-      <text class="sans" x="36" y="122" fill="${t.muted}" font-size="14">${escapeXml("Building full-stack applications that turn complex data into")}</text>
-      <text class="sans" x="36" y="142" fill="${t.muted}" font-size="14">${escapeXml("clear, explainable tools — from live markets to local OCR & AI.")}</text>
-      <text class="mono" x="36" y="182" fill="${t.subtle}" font-size="11" letter-spacing="0.01em">${escapeXml("BSCS Data Science · TIP '27   •   4 Full-Stack Apps   •   600+ Tests")}</text>
-      <rect class="hero-sheen" x="0" y="0" width="60" height="212" fill="${t.accent}" opacity="0" />
+      <text class="mono" x="36" y="46" fill="${t.accent}" font-size="11.5" font-weight="600">${escapeXml("Full-Stack Developer & Data Analyst")}</text>
+      <text class="sans" x="36" y="92" fill="${t.ink}" font-size="34" font-weight="800" letter-spacing="-0.03em">${escapeXml("Nick Jamesly M. Figuracion")}</text>
+      <text class="sans" x="36" y="122" fill="${t.muted}" font-size="14">${escapeXml("I build full-stack applications that make data useful and")}</text>
+      <text class="sans" x="36" y="142" fill="${t.muted}" font-size="14">${escapeXml("everyday tasks simpler. UI, API, database, and data end to end.")}</text>
+
+      <rect x="36" y="168" width="166" height="36" rx="18" fill="${t.accent}" />
+      <text class="sans" x="110" y="191" text-anchor="middle" fill="${t.onAccent}" font-size="12.5" font-weight="600">View portfolio</text>
+      <text class="sans hero-arrow" x="165" y="191" fill="${t.onAccent}" font-size="12.5" font-weight="700">&#x2197;</text>
+
+      <rect x="212" y="168" width="218" height="36" rx="18" fill="none" stroke="${t.border}" />
+      <text class="mono" x="321" y="190" text-anchor="middle" fill="${t.ink}" font-size="11" font-weight="500">${escapeXml("BSCS Data Science · TIP '27")}</text>
     `,
   });
 }
@@ -268,99 +266,134 @@ function renderHero(t) {
 function renderQuickLink(t, { id, title, subtitle, iconSvg }) {
   return svgShell({
     width: 272,
-    height: 68,
-    title: `${title} - ${subtitle}`,
+    height: 64,
+    title: `${title}, ${subtitle}`,
     style: `
-      @keyframes arrowNudge {
+      @keyframes arrowNudge-${id} {
         0%, 100% { transform: translate(0, 0); opacity: 0.72; }
         50% { transform: translate(2px, -2px); opacity: 1; }
       }
-      .arrow-${id} { animation: arrowNudge 3s ease-in-out infinite; }
+      .arrow-${id} { animation: arrowNudge-${id} 3s ease-in-out infinite; }
     `,
     body: `
-      <rect x="0.5" y="0.5" width="271" height="67" rx="12" fill="${t.cardBg}" stroke="${t.border}" />
-      <rect x="12" y="16" width="36" height="36" rx="9" fill="${t.accentSoft}" />
-      <g transform="translate(21,25)">${iconSvg}</g>
-      <text class="sans" x="58" y="31" fill="${t.ink}" font-size="13" font-weight="700">${escapeXml(title)}</text>
-      <text class="sans" x="58" y="47" fill="${t.muted}" font-size="10.2">${escapeXml(subtitle)}</text>
-      <text class="sans arrow-${id}" x="249" y="25" fill="${t.accent}" font-size="13" font-weight="600">&#x2197;</text>
+      <rect x="0.5" y="0.5" width="271" height="63" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <rect x="12" y="14" width="36" height="36" rx="8" fill="${t.accentSoft}" />
+      <g transform="translate(21,23)">${iconSvg}</g>
+      <text class="sans" x="58" y="29" fill="${t.ink}" font-size="13" font-weight="700">${escapeXml(title)}</text>
+      <text class="sans" x="58" y="45" fill="${t.muted}" font-size="10.2">${escapeXml(subtitle)}</text>
+      <text class="sans arrow-${id}" x="249" y="24" fill="${t.accent}" font-size="13" font-weight="600">&#x2197;</text>
+    `,
+  });
+}
+
+function renderStatsStrip(t) {
+  const items = [
+    { value: "4", label: "Full-stack applications built", delay: "0s" },
+    { value: "600+", label: "Automated tests across my projects", delay: "0.5s" },
+    { value: "12", label: "Markets scored live in MacroFlow", delay: "1s" },
+  ];
+
+  const cols = items
+    .map((item, i) => {
+      const x = i * 280;
+      const divider =
+        i > 0
+          ? `<line x1="${x}" y1="18" x2="${x}" y2="90" stroke="${t.border}" />`
+          : "";
+      return `
+      ${divider}
+      <text class="sans st-val" x="${x + 32}" y="58" fill="${t.ink}" font-size="38" font-weight="700" letter-spacing="-0.03em" style="animation-delay:${item.delay}">${escapeXml(item.value)}</text>
+      <text class="sans" x="${x + 32}" y="82" fill="${t.muted}" font-size="12">${escapeXml(item.label)}</text>`;
+    })
+    .join("");
+
+  return svgShell({
+    width: 840,
+    height: 108,
+    title: "Portfolio highlights: 4 applications, 600+ automated tests, 12 live markets",
+    defs: `
+      <clipPath id="statsClip">
+        <rect x="0.5" y="0.5" width="839" height="107" rx="12" />
+      </clipPath>
+    `,
+    style: `
+      @keyframes topRule {
+        0% { transform: translateX(-220px); opacity: 0; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateX(880px); opacity: 0; }
+      }
+      @keyframes valBreath {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.78; }
+      }
+      .st-rule { animation: topRule 6.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+      .st-val { animation: valBreath 4.2s ease-in-out infinite; }
+    `,
+    body: `
+      <rect x="0.5" y="0.5" width="839" height="107" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <g clip-path="url(#statsClip)">
+        <rect class="st-rule" x="0" y="0" width="160" height="2" fill="${t.accent}" opacity="0" />
+      </g>
+      ${cols}
     `,
   });
 }
 
 function renderMacroFlow(t) {
+  const pills = layoutPills(
+    ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Redis", "MQL5"],
+    {
+      x: 32,
+      y: 204,
+      maxWidth: 388,
+      height: 22,
+      gapX: 5,
+      gapY: 6,
+      fontSize: 9.8,
+      charWidth: 5.75,
+      padX: 8,
+    }
+  );
+
   const tiles = [
-    { symbol: "XAUUSD", label: "BULL +74%", color: t.emerald, pct: 0.74, delay: "0.0s" },
-    { symbol: "BTCUSD", label: "BULL +61%", color: t.emerald, pct: 0.61, delay: "0.35s" },
-    { symbol: "USDJPY", label: "BULL +66%", color: t.accent, pct: 0.66, delay: "0.7s" },
-    { symbol: "EURUSD", label: "BEAR -52%", color: t.rose, pct: 0.52, delay: "1.05s" },
-    { symbol: "SPX500", label: "BULL +48%", color: t.emerald, pct: 0.48, delay: "1.4s" },
-    { symbol: "NAS100", label: "BULL +54%", color: t.accent, pct: 0.54, delay: "1.75s" },
+    { symbol: "XAUUSD", label: "+74%", color: t.accent, pct: 0.74, delay: "0.0s" },
+    { symbol: "BTCUSD", label: "+61%", color: t.accent, pct: 0.61, delay: "0.35s" },
+    { symbol: "USDJPY", label: "+66%", color: t.accent, pct: 0.66, delay: "0.7s" },
+    { symbol: "EURUSD", label: "-52%", color: t.muted, pct: 0.52, delay: "1.05s" },
+    { symbol: "SPX500", label: "+48%", color: t.accent, pct: 0.48, delay: "1.4s" },
+    { symbol: "NAS100", label: "+54%", color: t.accent, pct: 0.54, delay: "1.75s" },
   ];
 
-  const tileMarkup = tiles
+  const tilesSvg = tiles
     .map((tile, i) => {
       const col = i % 2;
       const row = Math.floor(i / 2);
-      const x = 38 + col * 230;
-      const y = 138 + row * 48;
-      const barMax = 188;
+      const x = 458 + col * 176;
+      const y = 72 + row * 60;
+      const barMax = 142;
       const barW = Math.round(barMax * tile.pct);
       return `
         <g>
-          <rect x="${x}" y="${y}" width="212" height="40" rx="8" fill="${t.cardBgAlt}" stroke="${t.borderSoft}" />
-          <text class="mono" x="${x + 12}" y="${y + 18}" fill="${t.ink}" font-size="11" font-weight="700">${escapeXml(tile.symbol)}</text>
-          <text class="mono" x="${x + 200}" y="${y + 18}" text-anchor="end" fill="${tile.color}" font-size="10.2" font-weight="700">${escapeXml(tile.label)}</text>
-          <rect x="${x + 12}" y="${y + 26}" width="${barMax}" height="5" rx="2.5" fill="${t.trackBg}" />
-          <rect class="mf-bar" x="${x + 12}" y="${y + 26}" width="${barW}" height="5" rx="2.5" fill="${tile.color}" style="animation-delay:${tile.delay}" />
+          <rect x="${x}" y="${y}" width="166" height="50" rx="8" fill="${t.surface}" stroke="${t.border}" />
+          <text class="mono" x="${x + 12}" y="${y + 21}" fill="${t.ink}" font-size="11" font-weight="700">${escapeXml(tile.symbol)}</text>
+          <text class="mono" x="${x + 154}" y="${y + 21}" text-anchor="end" fill="${tile.color}" font-size="11" font-weight="700">${escapeXml(tile.label)}</text>
+          <rect x="${x + 12}" y="${y + 33}" width="${barMax}" height="5" rx="2.5" fill="${t.trackBg}" />
+          <rect class="mf-bar" x="${x + 12}" y="${y + 33}" width="${barW}" height="5" rx="2.5" fill="${tile.color}" style="animation-delay:${tile.delay}" />
         </g>`;
     })
     .join("\n");
-
-  const stackItems = [
-    { label: "Next.js", dot: t.ink },
-    { label: "TypeScript", dot: "#3178c6" },
-    { label: "Supabase", dot: "#3ecf8e" },
-    { label: "PostgreSQL", dot: "#4169e1" },
-    { label: "Upstash Redis", dot: "#ef4444" },
-    { label: "MQL5", dot: "#f59e0b" },
-  ];
-
-  const stackMarkup = stackItems
-    .map((item, i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const x = 522 + col * 142;
-      const y = 88 + row * 38;
-      return `
-        <g>
-          <rect x="${x}" y="${y}" width="132" height="28" rx="7" fill="${t.pillBg}" stroke="${t.pillBorder}" />
-          <circle cx="${x + 13}" cy="${y + 14}" r="3.4" fill="${item.dot}" />
-          <text class="mono" x="${x + 23}" y="${y + 18}" fill="${t.pillText}" font-size="10.5" font-weight="600">${escapeXml(item.label)}</text>
-        </g>`;
-    })
-    .join("\n");
-
-  const cornerDots = [];
-  for (let r = 0; r < 3; r += 1) {
-    for (let c = 0; c < 6; c += 1) {
-      cornerDots.push(
-        `<circle cx="${746 + c * 14}" cy="${12 + r * 6}" r="1.4" fill="#ffffff" opacity="${(0.18 + c * 0.05).toFixed(2)}" />`
-      );
-    }
-  }
 
   return svgShell({
     width: 840,
-    height: 322,
-    title: "MacroFlow - Live Macro Dashboard and Trading Journal",
+    height: 326,
+    title: "MacroFlow, Live macro dashboard and trading journal",
     defs: `
-      <linearGradient id="mfGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${t.macroGradA}"/>
-        <stop offset="100%" stop-color="${t.macroGradB}"/>
-      </linearGradient>
+      <clipPath id="mfCardClip">
+        <rect x="0.5" y="0.5" width="839" height="325" rx="12" />
+      </clipPath>
       <clipPath id="mfBoardClip">
-        <rect x="34" y="134" width="450" height="148" rx="10" />
+        <rect x="442" y="24" width="374" height="278" rx="8" />
       </clipPath>
     `,
     style: `
@@ -368,417 +401,535 @@ function renderMacroFlow(t) {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.35; }
       }
-      @keyframes barBreath {
+      @keyframes mfBreath {
         0%, 100% { transform: scaleX(1); opacity: 0.96; }
-        50% { transform: scaleX(0.76); opacity: 0.68; }
+        50% { transform: scaleX(0.74); opacity: 0.65; }
       }
-      @keyframes boardShimmer {
-        0% { transform: translateX(-120px); opacity: 0; }
+      @keyframes mfSweep {
+        0% { transform: translateX(-80px); opacity: 0; }
         20% { opacity: 0.14; }
         80% { opacity: 0.14; }
-        100% { transform: translateX(520px); opacity: 0; }
+        100% { transform: translateX(420px); opacity: 0; }
       }
-      .mf-live { animation: mfPulse 1.8s ease-in-out infinite; }
+      .mf-dot { animation: mfPulse 2s ease-in-out infinite; }
       .mf-bar {
         transform-box: fill-box;
         transform-origin: left center;
-        animation: barBreath 3.6s ease-in-out infinite;
+        animation: mfBreath 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
       }
-      .mf-shimmer { animation: boardShimmer 5.2s ease-in-out infinite; }
+      .mf-sheen { animation: mfSweep 5.2s ease-in-out infinite; }
     `,
     body: `
-      <rect width="840" height="322" rx="16" fill="url(#mfGrad)" />
-      ${cornerDots.join("")}
-      <rect x="18" y="18" width="804" height="286" rx="12" fill="${t.innerCard}" stroke="${t.border}" />
-      <circle class="mf-live" cx="44" cy="41" r="3.8" fill="#22c55e" />
-      <text class="mono" x="55" y="45" fill="${t.accent}" font-size="10.2" font-weight="700" letter-spacing="0.06em">${escapeXml("FLAGSHIP · LIVE BETA")}</text>
-      <text class="mono" x="800" y="45" text-anchor="end" fill="${t.subtle}" font-size="10.2">${escapeXml("12 Markets · 500+ Tests")}</text>
-
-      <text class="sans" x="38" y="78" fill="${t.ink}" font-size="22" font-weight="800" letter-spacing="-0.02em">MacroFlow</text>
-      <text class="sans" x="38" y="100" fill="${t.muted}" font-size="12.5">${escapeXml("Live macro dashboard comparing directional bias across 12 markets,")}</text>
-      <text class="sans" x="38" y="118" fill="${t.muted}" font-size="12.5">${escapeXml("paired with a multi-account trading journal & MT5 sync.")}</text>
-
-      ${tileMarkup}
-      <g clip-path="url(#mfBoardClip)">
-        <rect class="mf-shimmer" x="34" y="134" width="66" height="148" fill="${t.accent}" opacity="0" />
+      <rect x="0.5" y="0.5" width="839" height="325" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <g clip-path="url(#mfCardClip)">
+        <rect x="0" y="0" width="840" height="3" fill="${t.accent}" />
       </g>
 
-      <line x1="500" y1="62" x2="500" y2="282" stroke="${t.border}" />
-      <text class="mono" x="522" y="74" fill="${t.muted}" font-size="11" font-weight="600">${escapeXml("Built with")}</text>
-      ${stackMarkup}
+      <text class="mono" x="32" y="42" fill="${t.accent}" font-size="10.5" font-weight="600">${escapeXml("Data analysis / Full-stack development")}</text>
+      <text class="sans" x="32" y="74" fill="${t.ink}" font-size="27" font-weight="700" letter-spacing="-0.03em">MacroFlow</text>
+      <text class="sans" x="32" y="98" fill="${t.muted}" font-size="12.5">${escapeXml("Live macro dashboard comparing directional bias across")}</text>
+      <text class="sans" x="32" y="116" fill="${t.muted}" font-size="12.5">${escapeXml("12 markets, with a trading journal and MT5 sync.")}</text>
 
-      <rect x="522" y="214" width="274" height="38" rx="10" fill="${t.ctaBg}" />
-      <text class="sans" x="659" y="238" text-anchor="middle" fill="${t.ctaText}" font-size="13" font-weight="700">${escapeXml("Visit live website   ↗")}</text>
-      <text class="mono" x="659" y="274" text-anchor="middle" fill="${t.subtle}" font-size="10.2">${escapeXml("CSV import · MT5 EA · Vitest & Playwright")}</text>
+      <rect x="32" y="132" width="386" height="52" rx="8" fill="${t.accentSoft}" />
+      <text class="sans" x="46" y="154" fill="${t.ink}" font-size="11.5" font-weight="500">${escapeXml("12 markets ranked by conviction on one live board.")}</text>
+      <text class="sans" x="46" y="172" fill="${t.muted}" font-size="11.5">${escapeXml("500+ automated tests across scoring, API, and UI.")}</text>
+
+      ${renderPillRow(pills, { fill: "none", stroke: t.border, text: t.muted })}
+
+      <rect x="32" y="264" width="184" height="36" rx="18" fill="${t.accent}" />
+      <text class="sans" x="124" y="287" text-anchor="middle" fill="${t.onAccent}" font-size="12.5" font-weight="600">${escapeXml("Visit live website  ↗")}</text>
+      <text class="mono" x="230" y="286" fill="${t.muted}" font-size="10.5">${escapeXml("Live beta")}</text>
+
+      <rect x="442" y="24" width="374" height="278" rx="8" fill="${t.surface2}" stroke="${t.border}" />
+      <circle class="mf-dot" cx="464" cy="48" r="3.5" fill="${t.accent}" />
+      <text class="mono" x="475" y="52" fill="${t.ink}" font-size="10" font-weight="700" letter-spacing="0.06em">${escapeXml("LIVE BIAS BOARD")}</text>
+      <text class="mono" x="798" y="52" text-anchor="end" fill="${t.muted}" font-size="9.8">${escapeXml("12 MARKETS")}</text>
+
+      ${tilesSvg}
+
+      <g clip-path="url(#mfBoardClip)">
+        <rect class="mf-sheen" x="442" y="24" width="54" height="278" fill="${t.accent}" opacity="0" />
+      </g>
+
+      <line x1="458" y1="262" x2="800" y2="262" stroke="${t.border}" />
+      <text class="mono" x="629" y="284" text-anchor="middle" fill="${t.muted}" font-size="9.8">${escapeXml("CSV import · MT5 Expert Advisor · Vitest & Playwright")}</text>
     `,
   });
 }
 
 function renderResiq(t) {
+  const pills = layoutPills(["Next.js", "FastAPI", "PostgreSQL", "OpenCV"], {
+    x: 22,
+    y: 270,
+    maxWidth: 368,
+    height: 22,
+    gapX: 6,
+    gapY: 6,
+    fontSize: 10,
+    charWidth: 6.1,
+    padX: 10,
+  });
+
   return svgShell({
     width: 412,
-    height: 300,
-    title: "Resiq - Philippine Receipt OCR and Expense Journal",
+    height: 312,
+    title: "Resiq, Philippine receipt OCR and expense journal",
     defs: `
-      <linearGradient id="rqGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${t.resiqGradA}"/>
-        <stop offset="100%" stop-color="${t.resiqGradB}"/>
-      </linearGradient>
-      <clipPath id="rqClip">
-        <rect x="30" y="108" width="168" height="132" rx="7" />
+      <clipPath id="rqScanClip">
+        <rect x="32" y="118" width="166" height="124" rx="6" />
       </clipPath>
     `,
     style: `
-      @keyframes scanSweep {
-        0% { transform: translateY(112px); opacity: 0.9; }
-        50% { transform: translateY(230px); opacity: 0.9; }
-        100% { transform: translateY(112px); opacity: 0.9; }
+      @keyframes rqBeam {
+        0% { transform: translateY(122px); opacity: 0.9; }
+        50% { transform: translateY(234px); opacity: 0.9; }
+        100% { transform: translateY(122px); opacity: 0.9; }
       }
-      @keyframes badgeGlow {
+      @keyframes rqPulse {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.65; }
+        50% { opacity: 0.58; }
       }
-      .rq-scan { animation: scanSweep 3.2s ease-in-out infinite; }
-      .rq-ready { animation: badgeGlow 2.4s ease-in-out infinite; }
+      .rq-beam { animation: rqBeam 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+      .rq-ready { animation: rqPulse 2.4s ease-in-out infinite; }
     `,
     body: `
-      <rect width="412" height="300" rx="16" fill="url(#rqGrad)" />
-      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">Resiq</text>
-      <rect x="312" y="21" width="78" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
-      <text class="mono" x="351" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">${escapeXml("85+ tests")}</text>
-      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("Philippine receipt OCR to expense journal")}</text>
-      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("with exact 12% VAT math verification.")}</text>
+      <rect x="0.5" y="0.5" width="411" height="311" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <text class="mono" x="22" y="30" fill="${t.accent}" font-size="10.2" font-weight="600">${escapeXml("Full-stack development")}</text>
+      <rect x="314" y="16" width="76" height="21" rx="10.5" fill="${t.accentSoft}" />
+      <text class="mono" x="352" y="30" text-anchor="middle" fill="${t.accent}" font-size="10" font-weight="600">${escapeXml("85+ tests")}</text>
 
-      <rect x="18" y="96" width="376" height="156" rx="11" fill="${t.innerCard}" stroke="${t.border}" />
-      <rect x="30" y="108" width="168" height="132" rx="7" fill="${t.receiptPaper}" stroke="${t.receiptBorder}" />
+      <text class="sans" x="22" y="57" fill="${t.ink}" font-size="21" font-weight="700" letter-spacing="-0.02em">Resiq</text>
+      <text class="sans" x="22" y="77" fill="${t.muted}" font-size="12">${escapeXml("Turns Philippine receipt photos into expense entries")}</text>
+      <text class="sans" x="22" y="94" fill="${t.muted}" font-size="12">${escapeXml("and checks 12% VAT math before anything is saved.")}</text>
 
-      <text class="mono" x="40" y="128" fill="${t.receiptInk}" font-size="9" font-weight="700">${escapeXml("OR #0482 · PH RECEIPT")}</text>
-      <line x1="40" y1="136" x2="188" y2="136" stroke="${t.receiptBorder}" stroke-dasharray="3,2" />
-      <text class="mono" x="40" y="152" fill="${t.receiptMuted}" font-size="8.8">${escapeXml("TIN 009-421-880")}</text>
-      <rect x="37" y="160" width="154" height="16" rx="3" fill="${t.amberSoft}" stroke="${t.amber}" stroke-opacity="0.45" stroke-width="0.7" />
-      <text class="mono" x="42" y="172" fill="${t.receiptInk}" font-size="8.8">${escapeXml("VATable  P1,250.00")}</text>
-      <rect x="37" y="182" width="154" height="16" rx="3" fill="${t.amberSoft}" stroke="${t.amber}" stroke-opacity="0.45" stroke-width="0.7" />
-      <text class="mono" x="42" y="194" fill="${t.receiptInk}" font-size="8.8">${escapeXml("12% VAT    P150.00")}</text>
-      <line x1="40" y1="207" x2="188" y2="207" stroke="${t.receiptBorder}" />
-      <rect x="37" y="213" width="154" height="18" rx="3" fill="${t.emeraldSoft}" stroke="${t.emerald}" stroke-opacity="0.55" stroke-width="0.8" />
-      <text class="mono" x="42" y="225" fill="${t.receiptInk}" font-size="9" font-weight="700">${escapeXml("TOTAL    P1,400.00")}</text>
+      <rect x="20" y="106" width="372" height="148" rx="8" fill="${t.surface2}" stroke="${t.border}" />
+      <rect x="32" y="118" width="166" height="124" rx="6" fill="${t.surface}" stroke="${t.border}" />
 
-      <g clip-path="url(#rqClip)">
-        <rect class="rq-scan" x="30" y="0" width="168" height="3" fill="#f97316" />
+      <text class="mono" x="42" y="137" fill="${t.ink}" font-size="9" font-weight="700">${escapeXml("OR #0482 · PH RECEIPT")}</text>
+      <line x1="42" y1="145" x2="188" y2="145" stroke="${t.border}" stroke-dasharray="3,2" />
+      <text class="mono" x="42" y="160" fill="${t.muted}" font-size="8.7">${escapeXml("TIN 009-421-880")}</text>
+      <rect x="39" y="167" width="152" height="16" rx="3" fill="${t.accentSoft}" stroke="${t.accentBorder}" stroke-width="0.7" />
+      <text class="mono" x="44" y="179" fill="${t.ink}" font-size="8.7">${escapeXml("VATable  P1,250.00")}</text>
+      <rect x="39" y="188" width="152" height="16" rx="3" fill="${t.accentSoft}" stroke="${t.accentBorder}" stroke-width="0.7" />
+      <text class="mono" x="44" y="200" fill="${t.ink}" font-size="8.7">${escapeXml("12% VAT    P150.00")}</text>
+      <line x1="42" y1="212" x2="188" y2="212" stroke="${t.border}" />
+      <rect x="39" y="218" width="152" height="17" rx="3" fill="${t.accent}" />
+      <text class="mono" x="44" y="230" fill="${t.onAccent}" font-size="8.8" font-weight="700">${escapeXml("TOTAL    P1,400.00")}</text>
+
+      <g clip-path="url(#rqScanClip)">
+        <rect class="rq-beam" x="32" y="0" width="166" height="2.5" fill="${t.accent}" />
       </g>
 
-      <rect x="210" y="108" width="172" height="132" rx="7" fill="${t.cardBgAlt}" stroke="${t.borderSoft}" />
-      <text class="mono" x="222" y="128" fill="${t.subtle}" font-size="9.2" font-weight="700" letter-spacing="0.05em">${escapeXml("CHECKS")}</text>
-      <text class="sans" x="222" y="148" fill="${t.muted}" font-size="10.2">${escapeXml("Engine")}</text>
-      <text class="mono" x="370" y="148" text-anchor="end" fill="${t.ink}" font-size="10.2" font-weight="600">PaddleOCR</text>
-      <text class="sans" x="222" y="168" fill="${t.muted}" font-size="10.2">${escapeXml("12% VAT")}</text>
-      <text class="mono" x="370" y="168" text-anchor="end" fill="${t.emerald}" font-size="10.2" font-weight="700">${escapeXml("Exact Match")}</text>
-      <text class="sans" x="222" y="188" fill="${t.muted}" font-size="10.2">${escapeXml("Variance")}</text>
-      <text class="mono" x="370" y="188" text-anchor="end" fill="${t.ink}" font-size="10.2" font-weight="600">${escapeXml("P 0.00")}</text>
-      <rect class="rq-ready" x="222" y="204" width="148" height="26" rx="13" fill="${t.emeraldSoft}" stroke="${t.emerald}" stroke-opacity="0.45" />
-      <text class="mono rq-ready" x="296" y="221" text-anchor="middle" fill="${t.emerald}" font-size="10.2" font-weight="700">${escapeXml("✓ Ready to save")}</text>
+      <rect x="210" y="118" width="170" height="124" rx="6" fill="${t.surface}" stroke="${t.border}" />
+      <text class="mono" x="222" y="137" fill="${t.muted}" font-size="9" font-weight="700" letter-spacing="0.06em">CHECKS</text>
+      <text class="sans" x="222" y="157" fill="${t.muted}" font-size="10.2">Engine</text>
+      <text class="mono" x="368" y="157" text-anchor="end" fill="${t.ink}" font-size="10" font-weight="600">PaddleOCR</text>
+      <text class="sans" x="222" y="176" fill="${t.muted}" font-size="10.2">${escapeXml("12% VAT")}</text>
+      <text class="mono" x="368" y="176" text-anchor="end" fill="${t.accent}" font-size="10" font-weight="700">Exact</text>
+      <text class="sans" x="222" y="195" fill="${t.muted}" font-size="10.2">Diff</text>
+      <text class="mono" x="368" y="195" text-anchor="end" fill="${t.ink}" font-size="10" font-weight="600">${escapeXml("P 0.00")}</text>
+      <rect class="rq-ready" x="222" y="209" width="146" height="24" rx="12" fill="${t.accentSoft}" stroke="${t.accentBorder}" />
+      <text class="mono rq-ready" x="295" y="225" text-anchor="middle" fill="${t.accent}" font-size="10" font-weight="700">${escapeXml("Ready to save")}</text>
 
-      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">${escapeXml("Next.js · FastAPI · PostgreSQL · OpenCV")}</text>
+      ${renderPillRow(pills, { fill: "none", stroke: t.border, text: t.muted })}
     `,
   });
 }
 
 function renderStudyBuddy(t) {
+  const pills = layoutPills(
+    ["Vite", "FastAPI", "OpenCV", "MediaPipe", "YOLOv8"],
+    {
+      x: 22,
+      y: 270,
+      maxWidth: 368,
+      height: 22,
+      gapX: 6,
+      gapY: 6,
+      fontSize: 10,
+      charWidth: 6.1,
+      padX: 10,
+    }
+  );
+
   const barHeights = [
-    12, 22, 34, 18, 42, 28, 16, 46, 30, 20, 38, 48, 24, 14, 40, 32, 18, 44, 26,
-    16, 30, 14,
+    12, 22, 32, 16, 40, 26, 14, 44, 28, 18, 36, 46, 22, 14, 38, 30, 16, 42, 24,
+    14,
   ];
-  const barsMarkup = barHeights
+  const barsSvg = barHeights
     .map((h, i) => {
-      const bx = 158 + i * 10;
-      const by = Math.round(176 - h / 2);
+      const bx = 158 + i * 11;
+      const by = Math.round(182 - h / 2);
       const delay = (i * 0.09).toFixed(2);
       const dur = (1.1 + (i % 5) * 0.18).toFixed(2);
-      return `<rect class="sb-bar" x="${bx}" y="${by}" width="5" height="${h}" rx="2.5" fill="rgba(255,255,255,0.88)" style="animation-delay:${delay}s;animation-duration:${dur}s" />`;
+      const fill = i % 3 === 0 ? t.accent : t.ink;
+      return `<rect class="sb-bar" x="${bx}" y="${by}" width="5" height="${h}" rx="2.5" fill="${fill}" style="animation-delay:${delay}s;animation-duration:${dur}s" />`;
     })
     .join("\n      ");
 
   return svgShell({
     width: 412,
-    height: 300,
-    title: "StudyBuddy - Focus Workspace with Optional Local Computer Vision",
-    defs: `
-      <linearGradient id="sbGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${t.studyGradA}"/>
-        <stop offset="100%" stop-color="${t.studyGradB}"/>
-      </linearGradient>
-    `,
+    height: 312,
+    title: "StudyBuddy, Focus workspace with optional local computer vision",
     style: `
-      @keyframes ringSweep {
-        0% { stroke-dashoffset: 38; }
-        50% { stroke-dashoffset: 145; }
-        100% { stroke-dashoffset: 38; }
+      @keyframes sbRing {
+        0% { stroke-dashoffset: 36; }
+        50% { stroke-dashoffset: 138; }
+        100% { stroke-dashoffset: 36; }
       }
-      @keyframes waveBar {
-        0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+      @keyframes sbWave {
+        0%, 100% { transform: scaleY(0.32); opacity: 0.45; }
         50% { transform: scaleY(1); opacity: 1; }
       }
       @keyframes sbPulse {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.35; }
       }
-      .sb-ring { animation: ringSweep 6s ease-in-out infinite; }
+      .sb-ring { animation: sbRing 6s ease-in-out infinite; }
       .sb-bar {
         transform-box: fill-box;
         transform-origin: center;
-        animation: waveBar 1.4s ease-in-out infinite;
+        animation: sbWave 1.4s ease-in-out infinite;
       }
       .sb-dot { animation: sbPulse 2s ease-in-out infinite; }
     `,
     body: `
-      <rect width="412" height="300" rx="16" fill="url(#sbGrad)" />
-      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">StudyBuddy</text>
-      <rect x="266" y="21" width="124" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
-      <text class="mono" x="328" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">${escapeXml("0 frames uploaded")}</text>
-      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("Focus workspace with optional local CV")}</text>
-      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("reminders — camera-off & browser modes.")}</text>
+      <rect x="0.5" y="0.5" width="411" height="311" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <text class="mono" x="22" y="30" fill="${t.accent}" font-size="10.2" font-weight="600">${escapeXml("Full-stack development")}</text>
+      <rect x="268" y="16" width="122" height="21" rx="10.5" fill="${t.accentSoft}" />
+      <text class="mono" x="329" y="30" text-anchor="middle" fill="${t.accent}" font-size="10" font-weight="600">${escapeXml("0 frames uploaded")}</text>
 
-      <rect x="18" y="96" width="376" height="156" rx="11" fill="rgba(12,14,34,0.36)" stroke="rgba(255,255,255,0.20)" />
+      <text class="sans" x="22" y="57" fill="${t.ink}" font-size="21" font-weight="700" letter-spacing="-0.02em">StudyBuddy</text>
+      <text class="sans" x="22" y="77" fill="${t.muted}" font-size="12">${escapeXml("Focus workspace with optional local reminders.")}</text>
+      <text class="sans" x="22" y="94" fill="${t.muted}" font-size="12">${escapeXml("Works with camera off or entirely in the browser.")}</text>
 
-      <circle cx="88" cy="174" r="42" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="6" />
-      <circle class="sb-ring" cx="88" cy="174" r="42" fill="none" stroke="#6ee7b7" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="38" transform="rotate(-90 88 174)" />
-      <text class="mono" x="88" y="173" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">25:00</text>
-      <text class="mono" x="88" y="190" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9" letter-spacing="0.1em">FOCUS</text>
+      <rect x="20" y="106" width="372" height="148" rx="8" fill="${t.surface2}" stroke="${t.border}" />
 
-      <circle class="sb-dot" cx="161" cy="126" r="3.5" fill="#6ee7b7" />
-      <text class="mono" x="171" y="130" fill="#ffffff" font-size="9.6" font-weight="700" letter-spacing="0.06em">${escapeXml("LOCAL ENGINE · ACTIVE")}</text>
-      ${barsMarkup}
-      <text class="mono" x="158" y="226" fill="rgba(255,255,255,0.78)" font-size="9.6">${escapeXml("2 Engines · Python & Browser · 45+ Tests")}</text>
+      <circle cx="88" cy="180" r="40" fill="${t.surface}" stroke="${t.border}" stroke-width="5" />
+      <circle class="sb-ring" cx="88" cy="180" r="40" fill="none" stroke="${t.accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="36" transform="rotate(-90 88 180)" />
+      <text class="mono" x="88" y="179" text-anchor="middle" fill="${t.ink}" font-size="15.5" font-weight="700">25:00</text>
+      <text class="mono" x="88" y="195" text-anchor="middle" fill="${t.muted}" font-size="8.6" letter-spacing="0.1em">FOCUS</text>
 
-      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">${escapeXml("Vite · FastAPI · OpenCV · MediaPipe · YOLOv8")}</text>
+      <circle class="sb-dot" cx="161" cy="134" r="3.4" fill="${t.accent}" />
+      <text class="mono" x="171" y="138" fill="${t.ink}" font-size="9.4" font-weight="700" letter-spacing="0.06em">${escapeXml("LOCAL ENGINE · ACTIVE")}</text>
+      ${barsSvg}
+      <text class="mono" x="158" y="232" fill="${t.muted}" font-size="9.3">${escapeXml("2 engines · Python & browser · 45+ tests")}</text>
+
+      ${renderPillRow(pills, { fill: "none", stroke: t.border, text: t.muted })}
     `,
   });
 }
 
 function renderBantayBoses(t) {
+  const pills = layoutPills(["Next.js", "FastAPI", "SQLite", "Qwen2.5"], {
+    x: 22,
+    y: 270,
+    maxWidth: 368,
+    height: 22,
+    gapX: 6,
+    gapY: 6,
+    fontSize: 10,
+    charWidth: 6.1,
+    padX: 10,
+  });
+
   return svgShell({
     width: 412,
-    height: 300,
-    title: "Bantay-Boses - Offline Filipino SMS and Email Scam Checker",
+    height: 312,
+    title: "Bantay-Boses, Offline scam checker for Filipino SMS and email",
     defs: `
-      <linearGradient id="bbGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${t.bantayGradA}"/>
-        <stop offset="100%" stop-color="${t.bantayGradB}"/>
-      </linearGradient>
-      <clipPath id="bbClip">
-        <rect x="30" y="108" width="352" height="80" rx="8" />
+      <clipPath id="bbScanClip">
+        <rect x="32" y="118" width="348" height="76" rx="6" />
       </clipPath>
     `,
     style: `
-      @keyframes bbScan {
+      @keyframes bbSweep {
         0% { transform: translateX(-40px); opacity: 0; }
-        20% { opacity: 0.25; }
-        80% { opacity: 0.25; }
-        100% { transform: translateX(390px); opacity: 0; }
+        20% { opacity: 0.16; }
+        80% { opacity: 0.16; }
+        100% { transform: translateX(380px); opacity: 0; }
       }
       @keyframes bbPulse {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.48; }
+        50% { opacity: 0.5; }
       }
-      .bb-sweep { animation: bbScan 3.4s ease-in-out infinite; }
-      .bb-alert { animation: bbPulse 2s ease-in-out infinite; }
+      .bb-sweep { animation: bbSweep 3.4s ease-in-out infinite; }
+      .bb-flag { animation: bbPulse 2.1s ease-in-out infinite; }
     `,
     body: `
-      <rect width="412" height="300" rx="16" fill="url(#bbGrad)" />
-      <text class="sans" x="22" y="38" fill="#ffffff" font-size="19" font-weight="800" letter-spacing="-0.02em">Bantay-Boses</text>
-      <rect x="292" y="21" width="98" height="22" rx="11" fill="rgba(255,255,255,0.22)" />
-      <text class="mono" x="341" y="36" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="700">${escapeXml("20/20 caught")}</text>
-      <text class="sans" x="22" y="61" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("Offline Filipino SMS & email scam checker")}</text>
-      <text class="sans" x="22" y="79" fill="rgba(255,255,255,0.93)" font-size="12.5">${escapeXml("with Taglish warnings & optional local AI.")}</text>
+      <rect x="0.5" y="0.5" width="411" height="311" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <text class="mono" x="22" y="30" fill="${t.accent}" font-size="10.2" font-weight="600">${escapeXml("Full-stack development")}</text>
+      <rect x="292" y="16" width="98" height="21" rx="10.5" fill="${t.accentSoft}" />
+      <text class="mono" x="341" y="30" text-anchor="middle" fill="${t.accent}" font-size="10" font-weight="600">${escapeXml("20/20 caught")}</text>
 
-      <rect x="18" y="96" width="376" height="156" rx="11" fill="${t.innerCard}" stroke="${t.border}" />
-      <rect x="30" y="108" width="352" height="80" rx="8" fill="${t.smsBubbleBg}" stroke="${t.smsBubbleBorder}" />
-      <text class="mono" x="44" y="135" fill="${t.ink}" font-size="10.6">${escapeXml('SMS: "URGENT! Your bank account is locked."')}</text>
-      <text class="mono" x="44" y="164" fill="${t.muted}" font-size="10.6">${escapeXml('"Reply')}</text>
-      <rect class="bb-alert" x="90" y="149" width="38" height="22" rx="5" fill="${t.roseSoft}" stroke="${t.rose}" stroke-width="0.9" />
-      <text class="mono bb-alert" x="109" y="164" text-anchor="middle" fill="${t.rose}" font-size="10" font-weight="700">OTP</text>
-      <text class="mono" x="135" y="164" fill="${t.muted}" font-size="10.6">at</text>
-      <rect class="bb-alert" x="155" y="149" width="122" height="22" rx="5" fill="${t.amberSoft}" stroke="${t.amber}" stroke-width="0.9" />
-      <text class="mono bb-alert" x="216" y="164" text-anchor="middle" fill="${t.amber}" font-size="10" font-weight="700">bit.ly/verify-ph</text>
-      <text class="mono" x="281" y="164" fill="${t.muted}" font-size="10.6">${escapeXml('"')}</text>
+      <text class="sans" x="22" y="57" fill="${t.ink}" font-size="21" font-weight="700" letter-spacing="-0.02em">Bantay-Boses</text>
+      <text class="sans" x="22" y="77" fill="${t.muted}" font-size="12">${escapeXml("Offline scam checker for Filipino SMS and email")}</text>
+      <text class="sans" x="22" y="94" fill="${t.muted}" font-size="12">${escapeXml("with Taglish warnings and optional local AI.")}</text>
 
-      <g clip-path="url(#bbClip)">
-        <rect class="bb-sweep" x="30" y="108" width="32" height="80" fill="#14b8a6" opacity="0" />
+      <rect x="20" y="106" width="372" height="148" rx="8" fill="${t.surface2}" stroke="${t.border}" />
+      <rect x="32" y="118" width="348" height="76" rx="6" fill="${t.surface}" stroke="${t.border}" />
+      <text class="mono" x="46" y="143" fill="${t.ink}" font-size="10.3">${escapeXml('SMS: "URGENT! Your bank account is locked."')}</text>
+      <text class="mono" x="46" y="172" fill="${t.muted}" font-size="10.3">${escapeXml('"Reply')}</text>
+      <rect class="bb-flag" x="92" y="157" width="38" height="21" rx="10.5" fill="${t.accentSoft}" stroke="${t.accentBorder}" />
+      <text class="mono bb-flag" x="111" y="171" text-anchor="middle" fill="${t.accent}" font-size="9.6" font-weight="700">OTP</text>
+      <text class="mono" x="136" y="172" fill="${t.muted}" font-size="10.3">at</text>
+      <rect class="bb-flag" x="155" y="157" width="122" height="21" rx="10.5" fill="${t.ink}" />
+      <text class="mono bb-flag" x="216" y="171" text-anchor="middle" fill="${t.surface}" font-size="9.6" font-weight="700">bit.ly/verify-ph</text>
+      <text class="mono" x="281" y="172" fill="${t.muted}" font-size="10.3">${escapeXml('"')}</text>
+
+      <g clip-path="url(#bbScanClip)">
+        <rect class="bb-sweep" x="32" y="118" width="34" height="76" fill="${t.accent}" opacity="0" />
       </g>
 
-      <rect x="30" y="198" width="352" height="40" rx="8" fill="${t.roseSoft}" stroke="${t.rose}" stroke-opacity="0.45" />
-      <circle class="bb-alert" cx="46" cy="218" r="4" fill="${t.rose}" />
-      <text class="mono" x="58" y="222" fill="${t.rose}" font-size="9.9" font-weight="700">${escapeXml("SCAM ALERT · OTP + Lookalike Link")}</text>
-      <text class="mono" x="370" y="222" text-anchor="end" fill="${t.muted}" font-size="9.4" font-weight="600">${escapeXml("OFFLINE · <5s")}</text>
+      <rect x="32" y="204" width="348" height="38" rx="6" fill="${t.accentSoft}" stroke="${t.accentBorder}" />
+      <circle class="bb-flag" cx="48" cy="223" r="3.8" fill="${t.accent}" />
+      <text class="mono" x="60" y="227" fill="${t.ink}" font-size="9.8" font-weight="700">${escapeXml("Flagged: OTP + lookalike link")}</text>
+      <text class="mono" x="368" y="227" text-anchor="end" fill="${t.muted}" font-size="9.4" font-weight="600">${escapeXml("Offline · <5s")}</text>
 
-      <text class="mono" x="22" y="278" fill="rgba(255,255,255,0.92)" font-size="11">${escapeXml("Next.js · FastAPI · SQLite · Qwen2.5 · Tesseract")}</text>
+      ${renderPillRow(pills, { fill: "none", stroke: t.border, text: t.muted })}
     `,
   });
 }
 
-function renderStatsSnapshot(t) {
-  const rows = [
+function renderApproach(t) {
+  const steps = [
     {
-      badge: "04",
-      badgeBg: t.accentSoft,
-      badgeColor: t.accent,
-      title: "4 Full-Stack Applications",
-      sub: "MacroFlow, Resiq, StudyBuddy & Bantay-Boses",
+      verb: "Ask",
+      line1: "Review the workflow and define a",
+      line2: "useful outcome before picking tech.",
       delay: "0s",
     },
     {
-      badge: "600+",
-      badgeBg: t.emeraldSoft,
-      badgeColor: t.emerald,
-      title: "600+ Automated Tests",
-      sub: "Unit, API, regression & Playwright E2E suites",
-      delay: "0.4s",
+      verb: "Build",
+      line1: "Connect UI, logic, and data with clear",
+      line2: "controls and graceful error handling.",
+      delay: "1.4s",
     },
     {
-      badge: "12",
-      badgeBg: "rgba(99,102,241,0.16)",
-      badgeColor: t.name === "dark" ? "#a5b4fc" : "#4f46e5",
-      title: "12 Live Markets Scored",
-      sub: "Explainable macro bias engine in MacroFlow",
-      delay: "0.8s",
-    },
-    {
-      badge: "'27",
-      badgeBg: t.amberSoft,
-      badgeColor: t.amber,
-      title: "BSCS · Data Science",
-      sub: "Technological Institute of the Philippines",
-      delay: "1.2s",
+      verb: "Test",
+      line1: "Check user flows, data rules, and state",
+      line2: "limits honestly so results hold up.",
+      delay: "2.8s",
     },
   ];
 
-  const rowsMarkup = rows
-    .map((row, idx) => {
-      const y = 48 + idx * 60;
+  const stepsSvg = steps
+    .map((step, i) => {
+      const y = 78 + i * 74;
       return `
-        <g>
-          <rect x="18" y="${y}" width="376" height="50" rx="10" fill="${t.innerCard}" stroke="${t.border}" />
-          <rect class="st-badge" x="28" y="${y + 9}" width="54" height="32" rx="7" fill="${row.badgeBg}" style="animation-delay:${row.delay}" />
-          <text class="mono" x="55" y="${y + 30}" text-anchor="middle" fill="${row.badgeColor}" font-size="12" font-weight="800">${escapeXml(row.badge)}</text>
-          <text class="sans" x="94" y="${y + 23}" fill="${t.ink}" font-size="13" font-weight="700">${escapeXml(row.title)}</text>
-          <text class="sans" x="94" y="${y + 39}" fill="${t.muted}" font-size="10.6">${escapeXml(row.sub)}</text>
-        </g>`;
+      <circle cx="34" cy="${y + 10}" r="6" fill="${t.invertedBg}" stroke="${t.invertedAccent}" stroke-width="2.2" />
+      <circle class="ap-dot" cx="34" cy="${y + 10}" r="2.6" fill="${t.invertedAccent}" style="animation-delay:${step.delay}" />
+      <text class="sans" x="56" y="${y + 16}" fill="${t.invertedAccent}" font-size="21" font-weight="700" letter-spacing="-0.02em">${escapeXml(step.verb)}</text>
+      <text class="sans" x="56" y="${y + 36}" fill="${t.invertedText}" font-size="11.8">${escapeXml(step.line1)}</text>
+      <text class="sans" x="56" y="${y + 52}" fill="${t.invertedMuted}" font-size="11.8">${escapeXml(step.line2)}</text>`;
     })
-    .join("\n");
+    .join("");
 
   return svgShell({
     width: 412,
-    height: 300,
-    title: "At a Glance - Verified Portfolio Metrics",
-    defs: `
-      <linearGradient id="stGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${t.statsGradA}"/>
-        <stop offset="100%" stop-color="${t.statsGradB}"/>
-      </linearGradient>
-    `,
+    height: 312,
+    title: "How I work: Ask, Build, Test",
     style: `
-      @keyframes stPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.72; }
+      @keyframes apCycle {
+        0%, 100% { opacity: 0.25; transform: scale(0.8); }
+        30% { opacity: 1; transform: scale(1.25); }
       }
-      .st-badge { animation: stPulse 3.6s ease-in-out infinite; }
+      .ap-dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: apCycle 4.2s ease-in-out infinite;
+      }
     `,
     body: `
-      <rect width="412" height="300" rx="16" fill="url(#stGrad)" />
-      <text class="mono" x="22" y="31" fill="#ffffff" font-size="11" font-weight="800" letter-spacing="0.08em">${escapeXml("AT A GLANCE")}</text>
-      <text class="sans" x="390" y="31" text-anchor="end" fill="rgba(255,255,255,0.90)" font-size="11">${escapeXml("Verified portfolio metrics")}</text>
-      ${rowsMarkup}
+      <rect x="0.5" y="0.5" width="411" height="311" rx="12" fill="${t.invertedBg}" stroke="${t.border}" />
+      <text class="mono" x="26" y="34" fill="${t.invertedAccent}" font-size="10.5" font-weight="700" letter-spacing="0.08em">HOW I WORK</text>
+      <text class="mono" x="386" y="34" text-anchor="end" fill="${t.invertedMuted}" font-size="10">${escapeXml("TIP '27")}</text>
+      <line x1="26" y1="48" x2="386" y2="48" stroke="${t.invertedRail}" />
+      <line x1="34" y1="88" x2="34" y2="236" stroke="${t.invertedRail}" stroke-width="2" />
+      ${stepsSvg}
     `,
   });
 }
 
 function renderToolkit(t) {
-  const groups = [
+  const allTools = TOOLKIT_GROUPS.flatMap((g) => g.items);
+  const marqueeItems = [];
+  let cursor = 0;
+  for (const tool of allTools) {
+    const estWidth = Math.round(tool.length * 11.4);
+    marqueeItems.push({ tool, x: cursor });
+    cursor += estWidth + 42;
+  }
+  const loopWidth = cursor;
+
+  const marqueeText = [0, loopWidth]
+    .map((offset) =>
+      marqueeItems
+        .map(
+          (item) =>
+            `<text class="sans" x="${item.x + offset}" y="39" fill="${t.muted}" font-size="20" font-weight="700" letter-spacing="-0.02em">${escapeXml(item.tool)}</text>`
+        )
+        .join("")
+    )
+    .join("");
+
+  const cellConfigs = [
     {
-      name: "Data & analysis",
-      items: ["Python", "SQL", "PostgreSQL", "SQLite", "NumPy", "Recharts", "OpenCV"],
+      group: TOOLKIT_GROUPS[0],
+      x: 18,
+      y: 70,
+      w: 526,
+      h: 116,
+      fill: t.accent,
+      stroke: "none",
+      titleColor: t.onAccent,
+      pillFill: "none",
+      pillStroke: t.accentPillBorder,
+      pillText: t.onAccent,
+      fontSize: 10.5,
+      charWidth: 6.3,
+      padX: 10,
+      gapX: 6,
+      gapY: 6,
+      height: 23,
     },
     {
-      name: "Frontend",
-      items: ["TypeScript", "JavaScript", "HTML", "CSS", "React", "Next.js", "Tailwind CSS"],
+      group: TOOLKIT_GROUPS[1],
+      x: 556,
+      y: 70,
+      w: 266,
+      h: 116,
+      fill: t.surface,
+      stroke: t.border,
+      titleColor: t.ink,
+      pillFill: "none",
+      pillStroke: t.border,
+      pillText: t.muted,
+      fontSize: 9.4,
+      charWidth: 5.7,
+      padX: 7,
+      gapX: 5,
+      gapY: 6,
+      height: 21,
     },
     {
-      name: "Backend",
-      items: ["FastAPI", "SQLAlchemy", "Supabase", "Redis"],
+      group: TOOLKIT_GROUPS[2],
+      x: 18,
+      y: 198,
+      w: 266,
+      h: 114,
+      fill: t.surface2,
+      stroke: t.border,
+      titleColor: t.ink,
+      pillFill: "none",
+      pillStroke: t.name === "dark" ? "rgba(236,237,239,0.22)" : "rgba(17,18,22,0.22)",
+      pillText: t.ink,
+      fontSize: 10,
+      charWidth: 6.0,
+      padX: 9,
+      gapX: 6,
+      gapY: 6,
+      height: 22,
     },
     {
-      name: "Testing & DevOps",
-      items: ["Git", "GitHub Actions", "Docker", "Vercel", "Playwright", "pytest", "Vitest"],
+      group: TOOLKIT_GROUPS[3],
+      x: 296,
+      y: 198,
+      w: 526,
+      h: 114,
+      fill: t.invertedBg,
+      stroke: "none",
+      titleColor: t.invertedText,
+      pillFill: "none",
+      pillStroke: t.invertedBorder,
+      pillText: t.invertedText,
+      fontSize: 10.5,
+      charWidth: 6.3,
+      padX: 10,
+      gapX: 6,
+      gapY: 6,
+      height: 23,
     },
   ];
 
-  const cardMarkup = groups
-    .map((group, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = 20 + col * 412;
-      const y = 50 + row * 100;
-      const pills = layoutPills(group.items, {
-        x: x + 14,
-        y: y + 32,
-        maxWidth: 344,
-        height: 22,
-        gapX: 6,
-        gapY: 6,
-        fontSize: 10.5,
-        charWidth: 6.4,
-        padX: 10,
+  const cellsSvg = cellConfigs
+    .map((cfg) => {
+      const pills = layoutPills(cfg.group.items, {
+        x: cfg.x + 16,
+        y: cfg.y + 46,
+        maxWidth: cfg.w - 32,
+        height: cfg.height,
+        gapX: cfg.gapX,
+        gapY: cfg.gapY,
+        fontSize: cfg.fontSize,
+        charWidth: cfg.charWidth,
+        padX: cfg.padX,
       });
-      const pillsSvg = pills
-        .map(
-          (p) => `
-            <rect x="${p.x}" y="${p.y}" width="${p.width}" height="${p.height}" rx="6" fill="${t.innerCard}" stroke="${t.pillBorder}" />
-            <text class="mono" x="${p.x + p.width / 2}" y="${p.y + 15}" text-anchor="middle" fill="${t.pillText}" font-size="${p.fontSize}" font-weight="600">${escapeXml(p.label)}</text>`
-        )
-        .join("");
-
+      const strokeAttr = cfg.stroke !== "none" ? ` stroke="${cfg.stroke}"` : "";
       return `
-        <g>
-          <rect x="${x}" y="${y}" width="388" height="90" rx="10" fill="${t.cardBgAlt}" stroke="${t.borderSoft}" />
-          <text class="mono" x="${x + 14}" y="${y + 21}" fill="${idx === 0 ? t.accent : t.muted}" font-size="10.2" font-weight="700" letter-spacing="0.06em">${escapeXml(group.name.toUpperCase())}</text>
-          ${pillsSvg}
-        </g>`;
+      <rect x="${cfg.x}" y="${cfg.y}" width="${cfg.w}" height="${cfg.h}" rx="12" fill="${cfg.fill}"${strokeAttr} />
+      <text class="sans" x="${cfg.x + 16}" y="${cfg.y + 32}" fill="${cfg.titleColor}" font-size="16" font-weight="700" letter-spacing="-0.02em">${escapeXml(cfg.group.name)}</text>
+      ${renderPillRow(pills, {
+        fill: cfg.pillFill,
+        stroke: cfg.pillStroke,
+        text: cfg.pillText,
+      })}`;
     })
     .join("\n");
 
   return svgShell({
     width: 840,
-    height: 256,
-    title: "Toolkit - Verified Technologies Across Projects",
+    height: 330,
+    title: "Toolkit: Data and analysis, Frontend, Backend, Testing and DevOps",
+    defs: `
+      <clipPath id="tkMarqueeClip">
+        <rect x="18" y="10" width="804" height="42" />
+      </clipPath>
+      <linearGradient id="tkFadeLeft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${t.surface}" stop-opacity="1"/>
+        <stop offset="100%" stop-color="${t.surface}" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="tkFadeRight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${t.surface}" stop-opacity="0"/>
+        <stop offset="100%" stop-color="${t.surface}" stop-opacity="1"/>
+      </linearGradient>
+    `,
     style: `
-      @keyframes tkPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
+      @keyframes tkScroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-${loopWidth}px); }
       }
-      .tk-dot { animation: tkPulse 2.4s ease-in-out infinite; }
+      .tk-marquee {
+        animation: tkScroll 34s linear infinite;
+      }
     `,
     body: `
-      <rect x="0.5" y="0.5" width="839" height="255" rx="16" fill="${t.cardBg}" stroke="${t.border}" />
-      <circle class="tk-dot" cx="27" cy="27" r="4" fill="${t.accent}" />
-      <text class="mono" x="39" y="31" fill="${t.accent}" font-size="11" font-weight="700" letter-spacing="0.08em">TOOLKIT</text>
-      <text class="sans" x="820" y="31" text-anchor="end" fill="${t.muted}" font-size="11.5">${escapeXml("Verified across real projects · Data stack first")}</text>
-      ${cardMarkup}
+      <rect x="0.5" y="0.5" width="839" height="329" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <g clip-path="url(#tkMarqueeClip)">
+        <g class="tk-marquee" opacity="0.55">
+          ${marqueeText}
+        </g>
+        <rect x="18" y="10" width="44" height="42" fill="url(#tkFadeLeft)" />
+        <rect x="778" y="10" width="44" height="42" fill="url(#tkFadeRight)" />
+      </g>
+      <line x1="18" y1="56" x2="822" y2="56" stroke="${t.border}" />
+      ${cellsSvg}
     `,
   });
 }
 
-function renderCertCard(t, { eyebrow, title, cta, badgeText, badgeBg, badgeColor, titleSize = 13.5 }) {
+function renderCertCard(t, { eyebrow, title, badgeText, titleSize = 13 }) {
   return svgShell({
     width: 412,
     height: 96,
-    title: `${title} - ${eyebrow}`,
+    title: `${title}, ${eyebrow}`,
     body: `
-      <rect x="0.5" y="0.5" width="411" height="95" rx="12" fill="${t.cardBg}" stroke="${t.border}" />
-      <rect x="16" y="24" width="44" height="48" rx="10" fill="${badgeBg}" />
-      <text class="mono" x="38" y="53" text-anchor="middle" fill="${badgeColor}" font-size="11.5" font-weight="800">${escapeXml(badgeText)}</text>
-      <text class="mono" x="72" y="28" fill="${t.subtle}" font-size="9.5" font-weight="700" letter-spacing="0.05em">${escapeXml(eyebrow)}</text>
+      <rect x="0.5" y="0.5" width="411" height="95" rx="12" fill="${t.surface}" stroke="${t.border}" />
+      <rect x="16" y="24" width="44" height="48" rx="8" fill="${t.surface2}" stroke="${t.border}" />
+      <text class="mono" x="38" y="53" text-anchor="middle" fill="${t.accent}" font-size="11.5" font-weight="700">${escapeXml(badgeText)}</text>
+      <text class="mono" x="72" y="28" fill="${t.muted}" font-size="9.5" font-weight="600" letter-spacing="0.04em">${escapeXml(eyebrow)}</text>
       <text class="sans" x="72" y="51" fill="${t.ink}" font-size="${titleSize}" font-weight="700">${escapeXml(title)}</text>
-      <text class="mono" x="72" y="74" fill="${t.accent}" font-size="10.2" font-weight="600">${escapeXml(cta)}</text>
+      <text class="mono" x="72" y="74" fill="${t.accent}" font-size="10.2" font-weight="600">${escapeXml("Verify credential ↗")}</text>
     `,
   });
 }
@@ -823,11 +974,12 @@ function generateAssets() {
           iconSvg: iconEmail(t.accent),
         }),
     ],
+    ["stats-strip", (t) => renderStatsStrip(t)],
     ["project-macroflow", (t) => renderMacroFlow(t)],
     ["project-resiq", (t) => renderResiq(t)],
     ["project-studybuddy", (t) => renderStudyBuddy(t)],
     ["project-bantay-boses", (t) => renderBantayBoses(t)],
-    ["stats-snapshot", (t) => renderStatsSnapshot(t)],
+    ["approach", (t) => renderApproach(t)],
     ["toolkit", (t) => renderToolkit(t)],
     [
       "cert-sap",
@@ -835,10 +987,7 @@ function generateAssets() {
         renderCertCard(t, {
           eyebrow: "SAP · NOVEMBER 2026",
           title: "SAP Certified - SAP Generative AI Developer",
-          cta: "Verify on Credly ↗",
           badgeText: "SAP",
-          badgeBg: t.accentSoft,
-          badgeColor: t.accent,
           titleSize: 12.6,
         }),
     ],
@@ -848,10 +997,7 @@ function generateAssets() {
         renderCertCard(t, {
           eyebrow: "HACKERRANK · NOVEMBER 2026",
           title: "Frontend Developer (React)",
-          cta: "Verify on HackerRank ↗",
           badgeText: "HR",
-          badgeBg: t.emeraldSoft,
-          badgeColor: t.emerald,
         }),
     ],
     [
@@ -860,10 +1006,7 @@ function generateAssets() {
         renderCertCard(t, {
           eyebrow: "HACKERRANK · NOVEMBER 2026",
           title: "Software Engineer Certification",
-          cta: "Verify on HackerRank ↗",
           badgeText: "HR",
-          badgeBg: t.emeraldSoft,
-          badgeColor: t.emerald,
         }),
     ],
     [
@@ -872,10 +1015,7 @@ function generateAssets() {
         renderCertCard(t, {
           eyebrow: "IBM · COGNITIVE CLASS · MARCH 2026",
           title: "Data Analysis with Python",
-          cta: "Verify on Cognitive Class ↗",
           badgeText: "IBM",
-          badgeBg: t.amberSoft,
-          badgeColor: t.amber,
         }),
     ],
   ];
@@ -899,7 +1039,7 @@ function pictureTag(name, alt, width) {
 function generateReadme() {
   const content = `<p align="center">
   <a href="${LINKS.portfolio}">
-    ${pictureTag("hero", "Nick Jamesly Figuracion — Full-Stack Developer & Data Analyst", "100%")}
+    ${pictureTag("hero", "Nick Jamesly M. Figuracion, Full-Stack Developer and Data Analyst", "100%")}
   </a>
 </p>
 
@@ -909,11 +1049,15 @@ function generateReadme() {
   <a href="${LINKS.email}">${pictureTag("link-email", "Send an email", "32.4%")}</a>
 </p>
 
-### Featured Projects
+<p align="center">
+  ${pictureTag("stats-strip", "4 full-stack applications built, 600+ automated tests, 12 markets scored live in MacroFlow", "100%")}
+</p>
+
+### Selected work
 
 <p align="center">
   <a href="${LINKS.macroflowLive}">
-    ${pictureTag("project-macroflow", "MacroFlow — Live macro dashboard and trading journal", "100%")}
+    ${pictureTag("project-macroflow", "MacroFlow, live macro dashboard and trading journal", "100%")}
   </a>
 </p>
 
@@ -926,19 +1070,19 @@ function generateReadme() {
 </p>
 
 <p align="center">
-  <a href="${LINKS.resiqRepo}">${pictureTag("project-resiq", "Resiq — Philippine receipt OCR to expense journal", "49%")}</a>
-  <a href="${LINKS.studybuddyRepo}">${pictureTag("project-studybuddy", "StudyBuddy — Focus workspace with optional local CV reminders", "49%")}</a>
+  <a href="${LINKS.resiqRepo}">${pictureTag("project-resiq", "Resiq, Philippine receipt OCR to expense journal", "49%")}</a>
+  <a href="${LINKS.studybuddyRepo}">${pictureTag("project-studybuddy", "StudyBuddy, focus workspace with optional local reminders", "49%")}</a>
 </p>
 
 <p align="center">
-  <a href="${LINKS.bantayRepo}">${pictureTag("project-bantay-boses", "Bantay-Boses — Offline Filipino SMS and email scam checker", "49%")}</a>
-  <a href="${LINKS.about}">${pictureTag("stats-snapshot", "At a glance — Verified portfolio metrics", "49%")}</a>
+  <a href="${LINKS.bantayRepo}">${pictureTag("project-bantay-boses", "Bantay-Boses, offline scam checker for Filipino SMS and email", "49%")}</a>
+  <a href="${LINKS.about}">${pictureTag("approach", "How I work: Ask, Build, Test", "49%")}</a>
 </p>
 
 ### Toolkit
 
 <p align="center">
-  ${pictureTag("toolkit", "Toolkit — Data & analysis, Frontend, Backend, Testing & DevOps", "100%")}
+  ${pictureTag("toolkit", "Toolkit: Data & analysis, Frontend, Backend, Testing & DevOps", "100%")}
 </p>
 
 ### Certifications
@@ -976,29 +1120,27 @@ function generatePreview() {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Profile README Preview — Jomesly</title>
+  <title>GitHub Profile README Preview: Jomesly (Paper Ink)</title>
   <style>
     :root {
-      --gh-bg: #0d1117;
-      --gh-header: #010409;
-      --gh-surface: #161b22;
-      --gh-border: #30363d;
-      --gh-text: #e6edf3;
-      --gh-muted: #8b949e;
-      --gh-accent: #58a6ff;
-      --gh-btn-bg: #21262d;
-      --gh-btn-border: #363b42;
+      --gh-bg: #0e0f12;
+      --gh-header: #16181d;
+      --gh-border: #262931;
+      --gh-text: #ecedef;
+      --gh-muted: #9a9ea8;
+      --gh-accent: #6276ff;
+      --gh-btn-bg: #1d2027;
+      --gh-btn-border: #262931;
     }
     html[data-theme="light"] {
-      --gh-bg: #ffffff;
-      --gh-header: #f6f8fa;
-      --gh-surface: #f6f8fa;
-      --gh-border: #d0d7de;
-      --gh-text: #1f2328;
-      --gh-muted: #656d76;
-      --gh-accent: #0969da;
-      --gh-btn-bg: #f6f8fa;
-      --gh-btn-border: #d0d7de;
+      --gh-bg: #f4f5f7;
+      --gh-header: #ffffff;
+      --gh-border: #dcdee3;
+      --gh-text: #111216;
+      --gh-muted: #565a64;
+      --gh-accent: #2747ff;
+      --gh-btn-bg: #eceef2;
+      --gh-btn-border: #dcdee3;
     }
     * { box-sizing: border-box; }
     body {
@@ -1029,7 +1171,7 @@ function generatePreview() {
     .badge {
       font-size: 11px;
       font-family: ui-monospace, SFMono-Regular, monospace;
-      padding: 2px 8px;
+      padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid var(--gh-border);
       color: var(--gh-muted);
@@ -1039,12 +1181,11 @@ function generatePreview() {
       background: var(--gh-btn-bg);
       color: var(--gh-text);
       border: 1px solid var(--gh-btn-border);
-      border-radius: 6px;
+      border-radius: 999px;
       padding: 6px 14px;
       font-size: 13px;
       font-weight: 600;
     }
-    .toggle-btn:hover { opacity: 0.9; }
     .container {
       max-width: 1220px;
       margin: 32px auto;
@@ -1068,11 +1209,11 @@ function generatePreview() {
       height: 240px;
       border-radius: 999px;
       border: 1px solid var(--gh-border);
-      background: linear-gradient(135deg, #2747ff, #6276ff);
+      background: var(--gh-accent);
       display: grid;
       place-items: center;
       color: #ffffff;
-      font-size: 64px;
+      font-size: 62px;
       font-weight: 800;
       letter-spacing: -0.04em;
     }
@@ -1082,7 +1223,7 @@ function generatePreview() {
     .follow-btn {
       width: 100%;
       padding: 7px 12px;
-      border-radius: 6px;
+      border-radius: 999px;
       border: 1px solid var(--gh-btn-border);
       background: var(--gh-btn-bg);
       color: var(--gh-text);
@@ -1104,7 +1245,7 @@ function generatePreview() {
     .meta a:hover { color: var(--gh-accent); text-decoration: underline; }
     .readme-box {
       border: 1px solid var(--gh-border);
-      border-radius: 8px;
+      border-radius: 12px;
       background: var(--gh-bg);
       padding: 24px;
     }
@@ -1117,15 +1258,16 @@ function generatePreview() {
     .readme-header strong { color: var(--gh-text); }
     .section-title {
       font-size: 19px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 26px 0 12px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--gh-border);
     }
     .row {
       display: flex;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 12px;
     }
     .row a {
       display: block;
@@ -1137,7 +1279,11 @@ function generatePreview() {
       width: 100%;
       height: auto;
     }
-    .full-link { display: block; }
+    .full-link {
+      display: block;
+      margin-top: 12px;
+    }
+    .full-link.first { margin-top: 0; }
     .inline-links {
       text-align: center;
       margin: 10px 0 14px;
@@ -1159,7 +1305,7 @@ function generatePreview() {
   <header class="topbar">
     <div class="topbar-left">
       <span>github.com / Jomesly</span>
-      <span class="badge">LIVE SVG MOTION PREVIEW</span>
+      <span class="badge">PAPER INK SIGNATURE</span>
     </div>
     <button class="toggle-btn" id="themeToggle" type="button">Switch to Light Mode</button>
   </header>
@@ -1184,8 +1330,8 @@ function generatePreview() {
     <section class="readme-box">
       <div class="readme-header"><strong>Jomesly</strong> / README.md</div>
 
-      <a class="full-link" href="${LINKS.portfolio}" target="_blank" rel="noreferrer">
-        <img data-svg="hero" src="./assets/hero-dark.svg" alt="Nick Jamesly Figuracion" />
+      <a class="full-link first" href="${LINKS.portfolio}" target="_blank" rel="noreferrer">
+        <img data-svg="hero" src="./assets/hero-dark.svg" alt="Nick Jamesly M. Figuracion" />
       </a>
 
       <div class="row">
@@ -1200,7 +1346,11 @@ function generatePreview() {
         </a>
       </div>
 
-      <h2 class="section-title">Featured Projects</h2>
+      <div class="full-link">
+        <img data-svg="stats-strip" src="./assets/stats-strip-dark.svg" alt="Portfolio highlights" />
+      </div>
+
+      <h2 class="section-title">Selected work</h2>
 
       <a class="full-link" href="${LINKS.macroflowLive}" target="_blank" rel="noreferrer">
         <img data-svg="project-macroflow" src="./assets/project-macroflow-dark.svg" alt="MacroFlow" />
@@ -1228,13 +1378,13 @@ function generatePreview() {
           <img data-svg="project-bantay-boses" src="./assets/project-bantay-boses-dark.svg" alt="Bantay-Boses" />
         </a>
         <a href="${LINKS.about}" target="_blank" rel="noreferrer">
-          <img data-svg="stats-snapshot" src="./assets/stats-snapshot-dark.svg" alt="At a glance" />
+          <img data-svg="approach" src="./assets/approach-dark.svg" alt="How I work" />
         </a>
       </div>
 
       <h2 class="section-title">Toolkit</h2>
 
-      <div class="full-link">
+      <div class="full-link first">
         <img data-svg="toolkit" src="./assets/toolkit-dark.svg" alt="Toolkit" />
       </div>
 

@@ -1,98 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="256" viewBox="0 0 840 256" role="img" aria-label="Toolkit - Verified Technologies Across Projects">
-  <title>Toolkit - Verified Technologies Across Projects</title>
-  <defs></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-label="Toolkit: Data and analysis, Frontend, Backend, Testing and DevOps">
+  <title>Toolkit: Data and analysis, Frontend, Backend, Testing and DevOps</title>
+  <defs>
+      <clipPath id="tkMarqueeClip">
+        <rect x="18" y="10" width="804" height="42" />
+      </clipPath>
+      <linearGradient id="tkFadeLeft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="tkFadeRight" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+      </linearGradient>
+    </defs>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
     
-      @keyframes tkPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
+      @keyframes tkScroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-3054px); }
       }
-      .tk-dot { animation: tkPulse 2.4s ease-in-out infinite; }
+      .tk-marquee {
+        animation: tkScroll 34s linear infinite;
+      }
     
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
   </style>
   
-      <rect x="0.5" y="0.5" width="839" height="255" rx="16" fill="#ffffff" stroke="#dcdee3" />
-      <circle class="tk-dot" cx="27" cy="27" r="4" fill="#2747ff" />
-      <text class="mono" x="39" y="31" fill="#2747ff" font-size="11" font-weight="700" letter-spacing="0.08em">TOOLKIT</text>
-      <text class="sans" x="820" y="31" text-anchor="end" fill="#565a64" font-size="11.5">Verified across real projects · Data stack first</text>
+      <rect x="0.5" y="0.5" width="839" height="329" rx="12" fill="#ffffff" stroke="#dcdee3" />
+      <g clip-path="url(#tkMarqueeClip)">
+        <g class="tk-marquee" opacity="0.55">
+          <text class="sans" x="0" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Python</text><text class="sans" x="110" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQL</text><text class="sans" x="186" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">PostgreSQL</text><text class="sans" x="342" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQLite</text><text class="sans" x="452" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">NumPy</text><text class="sans" x="551" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Recharts</text><text class="sans" x="684" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">OpenCV</text><text class="sans" x="794" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">TypeScript</text><text class="sans" x="950" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">JavaScript</text><text class="sans" x="1106" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">HTML</text><text class="sans" x="1194" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">CSS</text><text class="sans" x="1270" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">React</text><text class="sans" x="1369" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Next.js</text><text class="sans" x="1491" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Tailwind CSS</text><text class="sans" x="1670" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">FastAPI</text><text class="sans" x="1792" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQLAlchemy</text><text class="sans" x="1948" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Supabase</text><text class="sans" x="2081" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Redis</text><text class="sans" x="2180" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Git</text><text class="sans" x="2256" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">GitHub Actions</text><text class="sans" x="2458" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Docker</text><text class="sans" x="2568" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Vercel</text><text class="sans" x="2678" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Playwright</text><text class="sans" x="2834" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">pytest</text><text class="sans" x="2944" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Vitest</text><text class="sans" x="3054" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Python</text><text class="sans" x="3164" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQL</text><text class="sans" x="3240" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">PostgreSQL</text><text class="sans" x="3396" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQLite</text><text class="sans" x="3506" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">NumPy</text><text class="sans" x="3605" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Recharts</text><text class="sans" x="3738" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">OpenCV</text><text class="sans" x="3848" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">TypeScript</text><text class="sans" x="4004" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">JavaScript</text><text class="sans" x="4160" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">HTML</text><text class="sans" x="4248" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">CSS</text><text class="sans" x="4324" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">React</text><text class="sans" x="4423" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Next.js</text><text class="sans" x="4545" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Tailwind CSS</text><text class="sans" x="4724" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">FastAPI</text><text class="sans" x="4846" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">SQLAlchemy</text><text class="sans" x="5002" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Supabase</text><text class="sans" x="5135" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Redis</text><text class="sans" x="5234" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Git</text><text class="sans" x="5310" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">GitHub Actions</text><text class="sans" x="5512" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Docker</text><text class="sans" x="5622" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Vercel</text><text class="sans" x="5732" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Playwright</text><text class="sans" x="5888" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">pytest</text><text class="sans" x="5998" y="39" fill="#565a64" font-size="20" font-weight="700" letter-spacing="-0.02em">Vitest</text>
+        </g>
+        <rect x="18" y="10" width="44" height="42" fill="url(#tkFadeLeft)" />
+        <rect x="778" y="10" width="44" height="42" fill="url(#tkFadeRight)" />
+      </g>
+      <line x1="18" y1="56" x2="822" y2="56" stroke="#dcdee3" />
       
-        <g>
-          <rect x="20" y="50" width="388" height="90" rx="10" fill="#f4f5f7" stroke="#e5e7ec" />
-          <text class="mono" x="34" y="71" fill="#2747ff" font-size="10.2" font-weight="700" letter-spacing="0.06em">DATA &amp; ANALYSIS</text>
-          
-            <rect x="34" y="82" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="63" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Python</text>
-            <rect x="98" y="82" width="39" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="117.5" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">SQL</text>
-            <rect x="143" y="82" width="84" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="185" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">PostgreSQL</text>
-            <rect x="233" y="82" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="262" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">SQLite</text>
-            <rect x="297" y="82" width="52" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="323" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">NumPy</text>
-            <rect x="34" y="110" width="71" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="69.5" y="125" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Recharts</text>
-            <rect x="111" y="110" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="140" y="125" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">OpenCV</text>
-        </g>
+      <rect x="18" y="70" width="526" height="116" rx="12" fill="#2747ff" />
+      <text class="sans" x="34" y="102" fill="#ffffff" font-size="16" font-weight="700" letter-spacing="-0.02em">Data &amp; analysis</text>
+      <rect x="34" y="116" width="58" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="63" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">Python</text>
+      <rect x="98" y="116" width="39" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="117.5" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">SQL</text>
+      <rect x="143" y="116" width="83" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="184.5" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">PostgreSQL</text>
+      <rect x="232" y="116" width="58" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="261" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">SQLite</text>
+      <rect x="296" y="116" width="52" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="322" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">NumPy</text>
+      <rect x="354" y="116" width="70" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="389" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">Recharts</text>
+      <rect x="430" y="116" width="58" height="23" rx="11.5" fill="none" stroke="rgba(255,255,255,0.34)" /><text class="mono" x="459" y="131" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="500">OpenCV</text>
 
-        <g>
-          <rect x="432" y="50" width="388" height="90" rx="10" fill="#f4f5f7" stroke="#e5e7ec" />
-          <text class="mono" x="446" y="71" fill="#565a64" font-size="10.2" font-weight="700" letter-spacing="0.06em">FRONTEND</text>
-          
-            <rect x="446" y="82" width="84" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="488" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">TypeScript</text>
-            <rect x="536" y="82" width="84" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="578" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">JavaScript</text>
-            <rect x="626" y="82" width="46" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="649" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">HTML</text>
-            <rect x="678" y="82" width="39" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="697.5" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">CSS</text>
-            <rect x="723" y="82" width="52" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="749" y="97" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">React</text>
-            <rect x="446" y="110" width="65" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="478.5" y="125" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Next.js</text>
-            <rect x="517" y="110" width="97" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="565.5" y="125" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Tailwind CSS</text>
-        </g>
+      <rect x="556" y="70" width="266" height="116" rx="12" fill="#ffffff" stroke="#dcdee3" />
+      <text class="sans" x="572" y="102" fill="#111216" font-size="16" font-weight="700" letter-spacing="-0.02em">Frontend</text>
+      <rect x="572" y="116" width="71" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="607.5" y="130" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">TypeScript</text>
+      <rect x="648" y="116" width="71" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="683.5" y="130" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">JavaScript</text>
+      <rect x="724" y="116" width="37" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="742.5" y="130" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">HTML</text>
+      <rect x="766" y="116" width="31" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="781.5" y="130" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">CSS</text>
+      <rect x="572" y="143" width="43" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="593.5" y="157" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">React</text>
+      <rect x="620" y="143" width="54" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="647" y="157" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">Next.js</text>
+      <rect x="679" y="143" width="82" height="21" rx="10.5" fill="none" stroke="#dcdee3" /><text class="mono" x="720" y="157" text-anchor="middle" fill="#565a64" font-size="9.4" font-weight="500">Tailwind CSS</text>
 
-        <g>
-          <rect x="20" y="150" width="388" height="90" rx="10" fill="#f4f5f7" stroke="#e5e7ec" />
-          <text class="mono" x="34" y="171" fill="#565a64" font-size="10.2" font-weight="700" letter-spacing="0.06em">BACKEND</text>
-          
-            <rect x="34" y="182" width="65" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="66.5" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">FastAPI</text>
-            <rect x="105" y="182" width="84" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="147" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">SQLAlchemy</text>
-            <rect x="195" y="182" width="71" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="230.5" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Supabase</text>
-            <rect x="272" y="182" width="52" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="298" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Redis</text>
-        </g>
+      <rect x="18" y="198" width="266" height="114" rx="12" fill="#eceef2" stroke="#dcdee3" />
+      <text class="sans" x="34" y="230" fill="#111216" font-size="16" font-weight="700" letter-spacing="-0.02em">Backend</text>
+      <rect x="34" y="244" width="60" height="22" rx="11" fill="none" stroke="rgba(17,18,22,0.22)" /><text class="mono" x="64" y="259" text-anchor="middle" fill="#111216" font-size="10" font-weight="500">FastAPI</text>
+      <rect x="100" y="244" width="78" height="22" rx="11" fill="none" stroke="rgba(17,18,22,0.22)" /><text class="mono" x="139" y="259" text-anchor="middle" fill="#111216" font-size="10" font-weight="500">SQLAlchemy</text>
+      <rect x="184" y="244" width="66" height="22" rx="11" fill="none" stroke="rgba(17,18,22,0.22)" /><text class="mono" x="217" y="259" text-anchor="middle" fill="#111216" font-size="10" font-weight="500">Supabase</text>
+      <rect x="34" y="272" width="48" height="22" rx="11" fill="none" stroke="rgba(17,18,22,0.22)" /><text class="mono" x="58" y="287" text-anchor="middle" fill="#111216" font-size="10" font-weight="500">Redis</text>
 
-        <g>
-          <rect x="432" y="150" width="388" height="90" rx="10" fill="#f4f5f7" stroke="#e5e7ec" />
-          <text class="mono" x="446" y="171" fill="#565a64" font-size="10.2" font-weight="700" letter-spacing="0.06em">TESTING &amp; DEVOPS</text>
-          
-            <rect x="446" y="182" width="39" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="465.5" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Git</text>
-            <rect x="491" y="182" width="110" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="546" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">GitHub Actions</text>
-            <rect x="607" y="182" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="636" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Docker</text>
-            <rect x="671" y="182" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="700" y="197" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Vercel</text>
-            <rect x="446" y="210" width="84" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="488" y="225" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Playwright</text>
-            <rect x="536" y="210" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="565" y="225" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">pytest</text>
-            <rect x="600" y="210" width="58" height="22" rx="6" fill="#ffffff" stroke="#dcdee3" />
-            <text class="mono" x="629" y="225" text-anchor="middle" fill="#262931" font-size="10.5" font-weight="600">Vitest</text>
-        </g>
+      <rect x="296" y="198" width="526" height="114" rx="12" fill="#111216" />
+      <text class="sans" x="312" y="230" fill="#f4f5f7" font-size="16" font-weight="700" letter-spacing="-0.02em">Testing &amp; DevOps</text>
+      <rect x="312" y="244" width="39" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="331.5" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">Git</text>
+      <rect x="357" y="244" width="108" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="411" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">GitHub Actions</text>
+      <rect x="471" y="244" width="58" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="500" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">Docker</text>
+      <rect x="535" y="244" width="58" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="564" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">Vercel</text>
+      <rect x="599" y="244" width="83" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="640.5" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">Playwright</text>
+      <rect x="688" y="244" width="58" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="717" y="259" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">pytest</text>
+      <rect x="312" y="273" width="58" height="23" rx="11.5" fill="none" stroke="rgba(244,245,247,0.26)" /><text class="mono" x="341" y="288" text-anchor="middle" fill="#f4f5f7" font-size="10.5" font-weight="500">Vitest</text>
     
 </svg>
